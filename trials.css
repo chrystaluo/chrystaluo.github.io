@@ -1,0 +1,56 @@
+/* Simulation comparison in the robotics case study. */
+.trials-panel {
+  margin: 26px 0;
+  padding: clamp(14px, 2.3vw, 26px);
+  border: 1px solid var(--rule);
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--accent) 3%, var(--paper));
+  color: var(--ink);
+  container-type: inline-size;
+}
+.trials-panel .trials-top {
+  display:flex; align-items:center; justify-content:space-between;
+  flex-wrap:wrap; gap:10px;
+}
+.trials-panel strong {font-size:21px; letter-spacing:-.045em; font-weight:560}
+.trials-panel .trials-switch {
+  display:flex; background:var(--paper);
+  border:1px solid var(--rule); border-radius:7px; padding:3px;
+}
+.trials-panel button {
+  padding:6px 12px; line-height:1.4; font-size:14px;
+  font-weight:550; border-radius:4px; color:var(--muted);
+}
+.trials-panel button[aria-pressed="true"] {color:var(--paper); background:var(--ink)}
+.trials-panel button:hover {text-decoration:underline; text-underline-offset:3px}
+.trials-panel button:focus-visible {outline:2px solid var(--accent); outline-offset:1px}
+.trials-panel table {width:100%; border-collapse:collapse; font-size:15px}
+.trials-panel caption {text-align:left; padding:14px 0 9px; font-size:15px}
+.trials-panel th,.trials-panel td {text-align:right; padding:5px 0; line-height:1.4; font-weight:450}
+.trials-panel th:first-child {text-align:left}
+.trials-panel thead th,.trials-panel .trials-stratum {
+  font:12px/1.35 var(--mono); letter-spacing:.04em; color:var(--muted);
+  text-transform:uppercase; border-bottom:1px solid var(--rule);
+}
+.trials-panel .trials-stratum {border-bottom:0; padding-top:12px; color:var(--accent)}
+.trials-panel th[scope="row"] {width:8.2em}
+.trials-panel td {font:14px/1.4 var(--mono); letter-spacing:0}
+.trials-panel td:last-child {width:6em}
+.trials-panel .trials-mean {display:flex; align-items:center; gap:12px}
+.trials-panel .trials-mean span {
+  flex:1; height:6px; border-radius:2px;
+  background:linear-gradient(to right, var(--accent) var(--fraction), var(--rule) var(--fraction));
+}
+.trials-panel p {
+  font-size:14px; line-height:1.45; letter-spacing:-.01em; color:var(--muted);
+  padding-top:12px; margin:10px 0 0; border-top:1px solid var(--rule);
+}
+@container (max-width:420px) {
+  .trials-panel .trials-switch {width:100%}
+  .trials-panel button {flex:1; font-size:13px; padding:7px 2px}
+  .trials-panel th[scope="row"] {font-size:13px; width:7em}
+  .trials-panel td {font-size:13px}
+  .trials-panel td:last-child {width:4em}
+  .trials-panel .trials-mean {gap:6px}
+  .trials-panel .trials-stratum,.trials-panel thead th {font-size:11px}
+}
