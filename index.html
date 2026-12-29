@@ -98,7 +98,7 @@
    <div id="armViewport">
     <div class="labCaption"><span id="armPhase" role="status">Ready</span><output id="armVolume">0 / 150 mL</output></div>
     <button id="labCamera" type="button" title="Reset view" aria-label="Reset camera"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
-    <span class="labOrbit">Drag to orbit</span>
+    <span class="labOrbit">Drag to orbit <span class="byline">3D demo by Chrysta Luo</span></span>
     <div class="runLine" aria-hidden="true"><span id="pathProgress"></span></div>
    </div>
   </div>
@@ -123,7 +123,7 @@
 <div class="machine">
 <div aria-hidden="true" class="grid"></div><div class="armshadow"></div>
 <img class="static" src="art/arm.png" alt="An illustrated UR7e tilts a bottle above a regular cup in a Gazebo trial">
-<canvas id="arm" tabindex="-1" aria-label="Reconstructed UR7e motion from a Gazebo run. Drag or use arrow keys to orbit. Home resets the view."></canvas>
+<canvas id="arm" tabindex="-1" aria-label="Illustrative UR7e motion based on a Gazebo run. Drag or use arrow keys to orbit. Home resets the view."></canvas>
 <div class="orbit" aria-hidden="true">
   <svg viewBox="0 0 36 24">
     <path d="M10 18C5 17 2 14.6 2 12c0-4.1 7.2-7.5 16-7.5S34 7.9 34 12c0 3.9-6.2 7-14.5 7.5m4-4.4-4.3 4.4 5.2 3"/>
@@ -498,7 +498,13 @@
 <div class="social"><a data-link="github" href="https://github.com/cluo0005"><svg aria-hidden="true" focusable="false" class="contactMark" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub <svg><use href="#ext"/></svg></a><a data-link="devpost" href="https://devpost.com/cluo0005"><svg aria-hidden="true" focusable="false" class="contactMark" viewBox="0 0 24 24"><path d="M6.002 1.61L0 12.004 6.002 22.39h11.996L24 12.004 17.998 1.61zm1.593 4.084h3.947c3.605 0 6.276 1.695 6.276 6.31 0 4.436-3.21 6.302-6.456 6.302H7.595zm2.517 2.449v7.714h1.241c2.646 0 3.862-1.55 3.862-3.861.009-2.569-1.096-3.853-3.767-3.853Z"/></svg>Devpost <svg><use href="#ext"/></svg></a></div></div>
 </section>
 </main>
-<footer><span class="label">© Chrysta Luo 2026</span><a href="#top">Back to top <svg><use href="#down"/></svg></a></footer>
+<details class="useNote">
+ <summary>Credits &amp; usage</summary>
+ <p>I designed this portfolio and built the interactive UR7e demonstration. The pour animation uses simplified keyframes from a Gazebo trial and an idealised pivot. The trial results come from the simulation logs. Siran Liu and I developed the original pouring simulation together.</p>
+ <p>For permission to reuse my original code, designs or media, please contact me on <a href="#contact">LinkedIn</a>. Collaborators and third parties retain their rights to their work.</p>
+ <p>Three.js uses the MIT license. DM Sans and Instrument Serif use the SIL Open Font License. Social icons come from Simple Icons. The original licenses apply to third-party components.</p>
+</details>
+<footer><span class="copyright">© 2026 Chrysta Luo. All rights reserved.</span><a href="#top">Back to top <svg><use href="#down"/></svg></a></footer>
 </div>
 <dialog id="cinema" aria-labelledby="cinemaTitle">
 <div class="theatreTop"><div><span class="label" id="filmKind"></span><h2 id="cinemaTitle"></h2></div>

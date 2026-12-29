@@ -454,3 +454,12 @@
  .interactive .jointRow output{font-size:11px}
 }
 @media(max-width:389px){.interactive .studioHead h2{display:none}}
+
+.byline{display:block;font-size:12px;margin-top:4px;color:#c0c8d2}
+.useNote{border-top:1px solid var(--rule);padding:20px 0;font-size:15px}
+.useNote summary{cursor:pointer;width:fit-content}
+.useNote summary:hover,.useNote a{color:var(--accent)}
+.useNote p{max-width:72ch;line-height:1.55;color:var(--muted);margin:14px 0}
+.copyright{font-size:14px;color:var(--muted)}
+footer{gap:12px;flex-wrap:wrap}
+@media(max-width:800px){.byline{font-size:10px}.labOrbit{bottom:9px}.copyright{font-size:12px}}

@@ -345,7 +345,7 @@ window.PROJECTS = [
       ],
       [
         "On this site",
-        "I animated a regular-cup pour in 3D using data from a Gazebo simulation. I reconstructed six UR7e joint angles from the logged spout position and tilt using inverse kinematics. This 16.08-second excerpt shows the pour and stop. It reached 149.944 mL against a 150 mL target. The largest horizontal offset from the simulated cup centre during flow was 3.34 mm. The side view in Stories compares two ideal pivot points."
+        "I animated a regular-cup pour in 3D using data from a Gazebo simulation. The browser interpolates simplified tilt and fill keyframes and uses inverse kinematics to illustrate a fixed pivot. The figures below describe the logged simulation. This 16.08-second excerpt shows the pour and stop. It reached 149.944 mL against a 150 mL target. The largest horizontal offset from the simulated cup centre during flow was 3.34 mm. The side view in Stories compares two ideal pivot points."
       ],
       [
         "A pivot at the spout",
