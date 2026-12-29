@@ -3,6 +3,7 @@
   const $ = sel => document.querySelector(sel);
   const el = (tag, cls, text) => {
     const node = document.createElement(tag);
+    if(tag==='img'){node.loading='lazy';node.decoding='async'}
     if (cls) node.className = cls;
     if (text) node.textContent = text;
     return node;
@@ -24,6 +25,26 @@
   $('#bio').textContent = PROFILE.intro;
   PROFILE.about.forEach(p=>$('#aboutText').append(el('p','',p)));
   document.querySelectorAll('[data-link]').forEach(a=>a.href=PROFILE[a.dataset.link]);
+  const resume=$('[data-resume]');
+  if(resume.dataset.ready==='true'){
+    resume.href=resume.dataset.resume;
+    resume.download='Chrysta-Luo-Resume.pdf';
+    resume.removeAttribute('aria-disabled');
+  }
+  const email=$('#copyEmail');
+  const address=email.dataset.email.trim();
+  if(address||resume.href)$('#contactNote').textContent='';
+  if(address){
+    email.disabled=false;
+    email.onclick=async()=>{
+      try{
+        await navigator.clipboard.writeText(address);
+        $('#contactNote').textContent='Email copied.';
+      }catch{
+        $('#contactNote').textContent=address;
+      }
+    };
+  }
   const field = $('#field'), dialog = $('#case');
   const categories = [...new Set(projects.map(p=>p.category))].sort((a,b)=>a.localeCompare(b,'en'));
   const search=$('#query');
@@ -64,19 +85,35 @@
     }
   }
   const history=$('#history'), menu=$('.disciplines');
-  const roles=PROFILE.experience.map(job=>{
+  const roles=PROFILE.experience.map((job,index)=>{
     const row=el('div','job');
+    row.dataset.jobIndex=index;
     const related=el('div','relatedWork');
     for(const id of job.projects) {
       const project=projects.find(item=>item.id===id);
       if(project) related.append(projectLink(project));
     }
     appendLinks(related,job.links,'related');
-    row.append(el('span','jobDates',job.dates),el('h3','',job.role),el('p','org',job.org));
-    if(job.work) row.append(el('p','duties',job.work));
+    row.append(el('span','jobDates',job.dates),el('h4','',job.role),el('p','org',job.org));
+    if(job.work?.trim()) row.append(el('p','duties',job.work));
     if(related.children.length) row.append(related);
-    history.append(row);
-    return {row,group:job.group};
+    return {row,group:job.group,hasDuties:!!job.work?.trim()};
+  });
+  const groups=PROFILE.groups.filter(name=>roles.some(role=>role.group===name)).map(name=>{
+    const section=el('section','roleGroup');
+    section.append(el('h3','',name));
+    const entries=roles.filter(role=>role.group===name);
+    const main=entries.filter(role=>role.hasDuties).slice(0,2);
+    main.forEach(role=>section.append(role.row));
+    const older=entries.filter(role=>!main.includes(role));
+    if(older.length){
+      const details=el('details');
+      details.append(el('summary','', 'More experience ('+older.length+')'));
+      older.forEach(role=>details.append(role.row));
+      section.append(details);
+    }
+    history.append(section);
+    return {section,name};
   });
   const current=el('div','srOnly');
   current.setAttribute('role','status');
@@ -84,10 +121,10 @@
   function selectRoles(selected) {
     for(const btn of menu.children)btn.setAttribute('aria-pressed',String(selected===btn));
     const group=selected.dataset.group;
-    roles.forEach(r=>r.row.hidden=!!group&&group!==r.group);
-    current.textContent=(group||'All experience')+' · '+roles.filter(r=>!r.row.hidden).length+' roles';
+    groups.forEach(g=>g.section.hidden=!!group&&group!==g.name);
+    current.textContent=(group||'All experience')+' · '+roles.filter(r=>!group||group===r.group).length+' roles';
   }
-  for(const group of [...PROFILE.groups,'']) {
+  for(const group of ['',...groups.map(g=>g.name)]) {
     const button=el('button','disciplineFilter',group||'All experience');
     button.append(el('span','total',num(roles.filter(r=>!group||r.group===group).length)));
     button.dataset.group=group;
@@ -99,10 +136,10 @@
     menu.append(button);
   }
   selectRoles(menu.firstElementChild);
-  function cover(item) {
+  function cover(item,title) {
     const frame = el('span','image');
     const still=el('img');
-    still.alt='';
+    still.alt=item.caption||title;
     still.onerror=()=>{frame.hidden=true};
     still.src=item.src;
     frame.append(still);
@@ -113,14 +150,18 @@
     btn.setAttribute('aria-haspopup','dialog');
     btn.dataset.id=project.id;
     const heading = el('span',hasCover?'card-title':'title',project.title);
+    if(['spin','agentteam','freshdirect','mortgage'].includes(project.id) &&
+       !project.link&&!project.links?.length&&!project.media.length){
+      heading.append(el('span','noteBadge','Project notes'));
+    }
     if (hasCover) {
       heading.append(icon('ext'));
-      btn.append(cover(getCover(project)),heading,el('span','tags',[project.category,project.year].filter(Boolean).join('  /  ')));
+      btn.append(cover(getCover(project),project.title),heading,el('span','tags',[project.category,project.year].filter(Boolean).join('  /  ')));
     } else {
       btn.append(el('span','ordinal',project.number));
       if(getCover(project)){
         const thumb=el('img','thumb');
-        thumb.alt='';
+        thumb.alt=getCover(project).caption||project.title;
         thumb.src=getCover(project).src;
         btn.append(thumb);
       }

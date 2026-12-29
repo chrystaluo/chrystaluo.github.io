@@ -174,12 +174,12 @@ figcaption{font-size:14px;margin-top:9px;color:var(--mute)}
 #experience{display:grid;grid-template-columns:1fr 1.55fr;padding:clamp(64px,7vw,106px) 0;border-bottom:1px solid var(--rule);gap:35px}
 .job{display:grid;grid-template-columns:1fr;gap:9px}
 .job+.job{border-top:1px solid var(--rule);padding-top:26px;margin-top:26px}
-.job h3{font-size:clamp(21px,1.85vw,33px);letter-spacing:-.039em;line-height:1.2}
+.job h4{font-size:clamp(21px,1.85vw,33px);letter-spacing:-.039em;line-height:1.2}
 .org,.jobDates{color:var(--muted)}
 .jobDates{font:12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.03em}
 .spec span:first-child:not(:last-child){color:var(--ink);font-weight:550}
 .spec{flex-direction:column}
-@media(max-width:800px){#experience{grid-template-columns:1fr}.job h3{font-size:23px}}
+@media(max-width:800px){#experience{grid-template-columns:1fr}.job h4{font-size:23px}}
 @media(max-width:620px){nav .historyLink{display:none}}
 
 .duties{font-size:17px;line-height:1.48;max-width:58ch;text-wrap:pretty;margin-bottom:3px}
@@ -379,10 +379,10 @@ header:after{height:2px;background:var(--accent);transform-origin:left;transform
 .total{font:13px var(--mono);color:var(--muted)}
 #history .job{margin:0;border:0;padding:0}
 #history .job:not([hidden])~.job:not([hidden]){margin-top:28px;padding-top:28px;border-top:1px solid var(--rule)}
-.job h3{line-height:1.1}
+.job h4{line-height:1.1}
 .job .org{font-size:16px;font-weight:500}
 .job .duties{max-width:55ch;margin:2px 0;color:#d9d9dc}
-#projectTitle,.job h3,.title{overflow-wrap:anywhere}
+#projectTitle,.job h4,.title{overflow-wrap:anywhere}
 @media(max-width:800px){
  #experience{margin-top:40px;padding:52px 0;gap:32px}
  .expMenu{position:static}

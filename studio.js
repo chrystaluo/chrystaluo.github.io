@@ -42,7 +42,7 @@
       video.playsInline=true;
       video.poster=src;
       video.setAttribute('aria-label',title+' · '+label);
-      video.preload='metadata';
+      video.preload='none';
       video.onerror=()=>{
         if(video.isConnected) {
           $('now').textContent='Playback unavailable here. Save the MP4 to watch.';
@@ -55,7 +55,7 @@
       video.play().catch(()=>{ /* Native controls allow manual playback. */ });
     }else{
       const poster=document.createElement('img');
-      poster.src=src;poster.alt=title;
+      poster.loading='lazy';poster.decoding='async';poster.alt=title;poster.src=src;
       const launch=document.createElement('a');
       launch.className='launch';
       launch.href=dest;
@@ -94,7 +94,6 @@
     queue.replaceChildren();
     currentClips.forEach((link,i)=>{
       const option=link.cloneNode(true);
-      option.querySelector('img').loading='eager';
       option.onclick=e=>{
         if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
         e.preventDefault();
@@ -170,7 +169,6 @@
     const {card,row,clip,title}=selection[position];
     const key=card.dataset.film;
     const cover=row.querySelector('.scenes').cloneNode(true);
-    all('img',cover).forEach(img=>img.loading='eager');
     $('featuredFrame').className='p-'+key;
     $('featuredFrame').replaceChildren(cover);
     $('featureTitle').textContent=title;

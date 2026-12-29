@@ -463,3 +463,24 @@
 .copyright{font-size:14px;color:var(--muted)}
 footer{gap:12px;flex-wrap:wrap}
 @media(max-width:800px){.byline{font-size:10px}.labOrbit{bottom:9px}.copyright{font-size:12px}}
+
+/* Context for each project and discipline. */
+.hero #name em{margin-left:0}
+@media(min-width:761px){.hero:not(.interactive) #name{white-space:normal}}
+#stories .storyStack{font:400 clamp(12px,1vw,15px)/1.55 var(--mono);color:var(--muted);letter-spacing:0;margin:10px 0 0;max-width:52ch}
+.noteBadge{display:inline-block;vertical-align:middle;margin:4px 0 4px 10px;padding:4px 9px;border:1px solid var(--rule);border-radius:18px;color:var(--muted);font:400 12px/1.25 DM,Arial,sans-serif;letter-spacing:0;white-space:nowrap}
+.roleGroup{margin-bottom:42px}
+.roleGroup>h3{margin:0 0 22px;padding-block:0 14px;border-bottom:1px solid var(--rule);font:500 14px/1.35 var(--mono);color:var(--accent);letter-spacing:.055em;text-transform:uppercase}
+.roleGroup summary{cursor:pointer;padding:13px 0;min-height:44px;color:var(--muted);font-size:16px}
+.roleGroup summary:hover,.roleGroup summary:focus-visible{color:var(--accent)}
+.roleGroup details{margin-top:18px}
+.roleGroup details[open] summary{margin-bottom:16px}
+#history .job h4{margin:0;font-weight:530}
+.contactExtras{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}
+.extraAction{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--rule);border-radius:32px;min-height:44px;padding:9px 16px;font:500 15px DM,Arial,sans-serif}
+.extraAction:is(:disabled,[aria-disabled=true]){cursor:not-allowed;color:var(--muted)}
+#contactNote{color:var(--muted);font-size:14px;line-height:1.5;margin-top:12px;max-width:40ch}
+@media(prefers-reduced-motion:reduce){
+ html:focus-within,html,body{scroll-behavior:auto!important}
+ *,*::before,*::after{transition:none!important;animation:none!important}
+}
