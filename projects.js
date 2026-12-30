@@ -1,12 +1,10 @@
 // Project IDs also identify media added with the offline editor.
 window.PROFILE = {
-  "intro": "I build AI tools and XR games, design websites and study how people interact with robots.",
+  "intro": "Building intelligent systems for better living.",
   "github": "https://github.com/cluo0005",
   "linkedin": "https://linkedin.com/in/c-luoai",
   "about": [
-    "What makes a robot feel playful? How can you conduct music in VR with just your hands?",
-    "I explore questions like these through design, code and user research. Watching someone try an early version often changes what I build next.",
-    "If you’re working on a product, a game or a research project, I’d love to build a prototype with you."
+    "I’d love to compare notes on human–robot interaction, accessible AI and XR. If you have a research question or a prototype you’d like to test together, tell me about it on LinkedIn."
   ],
   "experience": [
     {
@@ -15,46 +13,82 @@ window.PROFILE = {
       "role": "Robotics Research Assistant",
       "org": "PRIME Robotics Lab · UBC Mechanical Engineering",
       "work": "I work on robot simulation in Gazebo and MuJoCo.",
-      "projects": []
+      "projects": [],
+      "lab": true,
+      "experienceType": "Academic Research",
+      "researchSupervisor": "Prof. Chao Liu",
+      "supervisorProfileUrl": "https://mech.ubc.ca/chao-liu/",
+      "researchLab": "PRIME Robotics Lab",
+      "links": [
+        [
+          "PRIME Robotics Lab",
+          "https://primerobots.org/project/"
+        ]
+      ],
+      "featured": true
     },
     {
       "group": "Research & robotics",
       "dates": "Oct 2026 – Present",
       "role": "Robotics Software Engineer",
-      "org": "Tsinghua University",
-      "work": "I simulate humanoid robots and robotic arms in Gazebo and MuJoCo.",
-      "projects": []
+      "org": "Tsinghua University · Student Robotics Club",
+      "work": "I develop Gazebo and MuJoCo simulation workflows for humanoid strategy and robotic arm development in student robotics competitions.",
+      "projects": [],
+      "lab": false,
+      "experienceType": "Student Club · Engineering & Competition",
+      "featured": true
     },
     {
       "group": "Research & robotics",
       "dates": "Jan 2026 – Present",
       "role": "Human–Robot Interaction Research Assistant",
       "org": "SPIN Lab · University of British Columbia",
-      "work": "I prototype games with physical robots for human–robot interaction research.",
+      "work": "I design games with physical swarm robots, adapt their appearance to their roles and study how players interpret movement and touch.",
       "projects": [
         "spin"
-      ]
+      ],
+      "lab": true,
+      "experienceType": "Academic Research",
+      "researchSupervisor": "Prof. Karon MacLean",
+      "supervisorProfileUrl": "https://www.cs.ubc.ca/~maclean/",
+      "researchLab": "SPIN Lab",
+      "links": [
+        [
+          "SPIN Lab",
+          "https://www.cs.ubc.ca/labs/spin/"
+        ]
+      ],
+      "affiliationId": "spin",
+      "featured": true
     },
     {
       "group": "Research & robotics",
       "dates": "Jan – Jul 2024",
       "role": "AI Developer",
       "org": "Tsinghua University",
-      "work": "I developed text-to-speech features for an accessible workplace assistant.",
+      "work": "For AI Copilot Blind, I developed and tested speech output for an accessible workplace assistant.",
       "projects": [
         "copilot"
-      ]
+      ],
+      "experienceType": "Academic Research Project",
+      "lab": true,
+      "researchSupervisor": "Zhen Chen",
+      "supervisorProfileUrl": "https://www.icenter.tsinghua.edu.cn/szgk/gcsysjsdw.htm",
+      "affiliationId": "copilot",
+      "featured": true
     },
     {
       "group": "Games, XR & film",
       "dates": "Jun 2025 – Present",
       "role": "Meta Horizon World Creator Partner",
       "org": "Meta Horizon",
-      "work": "I worked on Fungy Boom and the award-winning Fungy Sudoku. I also built the Discord servers for both games from scratch.",
+      "work": "I worked on Fungy Boom and Fungy Sudoku, including mobile interaction and user testing for Sudoku. Our team won Best Use of Focused Interaction. I built both Discord servers and a shared Linktree.",
       "projects": [
         "sudoku",
         "boom"
-      ]
+      ],
+      "experienceType": "Game Development & Community",
+      "featured": true
     },
     {
       "group": "Games, XR & film",
@@ -62,7 +96,9 @@ window.PROFILE = {
       "role": "Play Tester",
       "org": "Electronic Arts · Vancouver",
       "work": "I playtested games and shared feedback on usability.",
-      "projects": []
+      "projects": [],
+      "experienceType": "Playtesting",
+      "featured": false
     },
     {
       "group": "Games, XR & film",
@@ -72,27 +108,34 @@ window.PROFILE = {
       "work": "I led the writing for Portal of Time, co-directed the shoot and acted in the film. I also edited it and recorded the narration.",
       "projects": [
         "portal"
-      ]
+      ],
+      "experienceType": "Film Production",
+      "featured": false,
+      "organizationId": "meadowhub"
     },
     {
       "group": "Games, XR & film",
       "dates": "Oct 2024 – Feb 2025",
       "role": "XR Game Designer & Developer",
       "org": "Tsinghua University · Remote",
-      "work": "I designed stamina, rewards, animations and progression guidance. I built the Quest 3 interface for hand tracking and controllers.",
+      "work": "For CoralCoro Quest, I built the Unity interface for Meta Quest 3 hand tracking and controllers. I designed the stamina, reward and progression systems and planned the animations.",
       "projects": [
         "coralcoro"
-      ]
+      ],
+      "experienceType": "XR Development",
+      "featured": true
     },
     {
       "group": "Games, XR & film",
       "dates": "Oct 2022 – May 2023",
       "role": "Art & 3D Game Developer",
       "org": "UBC Game Development · Vancouver",
-      "work": "I adapted 3D assets for the game and helped design, playtest and refine puzzles.",
+      "work": "I adapted and integrated 3D assets for Varan’s Seals and helped design and playtest puzzles. Our team won Best Concept.",
       "projects": [
         "varan"
-      ]
+      ],
+      "experienceType": "Student Game Development",
+      "featured": true
     },
     {
       "group": "Web & product",
@@ -102,29 +145,35 @@ window.PROFILE = {
       "work": "I worked on the resources section of the company website.",
       "projects": [
         "damgeeks"
-      ]
+      ],
+      "experienceType": "Web Development",
+      "featured": false
     },
     {
       "group": "Web & product",
       "dates": "Nov 2025 – Feb 2026",
       "role": "AI & XR Developer · Digital Marketing & Operations",
       "org": "InfiNutshell Studio · Internship · Singapore",
-      "work": "I built the studio website. For Blooming Conductor, I prepared Unity builds, designed beatmaps and took part in user testing. I also worked on Fungy Boom and created its Linktree.",
+      "work": "I built the studio website and prepared Android APKs in Unity for Blooming Conductor. I designed beatmaps, took part in XR user testing and managed social content and engagement reporting.",
       "projects": [
         "infinutshell",
         "blooming",
         "boom"
-      ]
+      ],
+      "experienceType": "Product & Community",
+      "featured": true
     },
     {
       "group": "Web & product",
       "dates": "Jul – Sep 2025",
       "role": "AI & Inclusive Strategy Intern",
       "org": "mentAImage · Internship · Montreal, QC",
-      "work": "I developed the website, led usability, accessibility and SEO work, and coordinated user testing.",
+      "work": "I developed the website, improved accessibility, usability and SEO, and coordinated user testing.",
       "projects": [
         "mentaimage"
-      ]
+      ],
+      "experienceType": "Product & Accessibility",
+      "featured": true
     },
     {
       "group": "Web & product",
@@ -134,7 +183,10 @@ window.PROFILE = {
       "work": "I built a workflow in Trae IDE for specialised agents to produce requirements, mockups and Flutter interfaces.",
       "projects": [
         "agentteam"
-      ]
+      ],
+      "experienceType": "AI Development",
+      "featured": false,
+      "organizationId": "meadowhub"
     },
     {
       "group": "Web & product",
@@ -142,18 +194,23 @@ window.PROFILE = {
       "role": "Game Operations & Marketing Intern",
       "org": "Zixiang Technology · Beijing",
       "work": "I built and maintained WordPress sites, surveyed players and helped run game promotions and community events.",
-      "projects": []
+      "projects": [],
+      "experienceType": "Game Operations",
+      "featured": false
     },
     {
       "group": "Web & product",
       "dates": "Feb – Jun 2025",
       "role": "Founder, CEO & AI Developer",
       "org": "MeadowHub Studio",
-      "work": "I led the Meadowverse team, tested AI-guided VR experiences and presented our work to investors.",
+      "work": "I founded MeadowHub Studio and led product and business planning. I worked with the team on VR prototypes, developed and tested AI features for Meadowverse and presented our work to investors.",
       "projects": [
         "meadowverse",
         "meadowdream"
-      ]
+      ],
+      "experienceType": "Entrepreneurship",
+      "featured": true,
+      "organizationId": "meadowhub"
     },
     {
       "group": "Web & product",
@@ -163,7 +220,9 @@ window.PROFILE = {
       "work": "I led competitor and market research and helped prototype a mobile app for local food and affordable meals.",
       "projects": [
         "freshdirect"
-      ]
+      ],
+      "experienceType": "Product Design",
+      "featured": false
     },
     {
       "group": "Community & marketing",
@@ -185,7 +244,9 @@ window.PROFILE = {
           "LinkedIn",
           "https://www.linkedin.com/company/meetirra/posts/"
         ]
-      ]
+      ],
+      "experienceType": "Social Media",
+      "featured": true
     },
     {
       "group": "Community & marketing",
@@ -193,7 +254,9 @@ window.PROFILE = {
       "role": "Ambassador",
       "org": "Novita AI",
       "work": "",
-      "projects": []
+      "projects": [],
+      "experienceType": "Community",
+      "featured": true
     },
     {
       "group": "Community & marketing",
@@ -201,7 +264,9 @@ window.PROFILE = {
       "role": "Digital Marketing Strategist",
       "org": "GoKidu · Internship",
       "work": "",
-      "projects": []
+      "projects": [],
+      "experienceType": "Marketing",
+      "featured": false
     },
     {
       "group": "Community & marketing",
@@ -209,7 +274,9 @@ window.PROFILE = {
       "role": "Ambassador",
       "org": "Wavemakers",
       "work": "I created social content to introduce students to the national programme and its events.",
-      "projects": []
+      "projects": [],
+      "experienceType": "Community",
+      "featured": false
     }
   ],
   "devpost": "https://devpost.com/cluo0005",
@@ -218,7 +285,160 @@ window.PROFILE = {
     "Games, XR & film",
     "Web & product",
     "Community & marketing"
-  ]
+  ],
+  "identity": "Creative technologist · AI, robotics & XR",
+  "bio": "My background spans engineering, research, design, and entrepreneurship. I work with robotics, AI, and immersive technology to develop intelligent systems and meaningful human experiences. Across disciplines, my ambition remains the same: building technology for better living.",
+  "skills": [
+    [
+      "Robotics & Embodied AI",
+      "Simulation, motion planning, reinforcement learning, vision-guided manipulation"
+    ],
+    [
+      "AI & Intelligent Systems",
+      "Multimodal AI, applied ML, full-stack software engineering"
+    ],
+    [
+      "XR & Interactive Systems",
+      "Spatial computing, game development, real-time 3D experiences"
+    ],
+    [
+      "Human-Centered Research",
+      "HCI, HRI, accessibility, user studies & prototyping"
+    ],
+    [
+      "Product & Web Engineering",
+      "UI/UX architecture, responsive web apps, end-to-end product design"
+    ],
+    [
+      "Data & Venture Strategy",
+      "Data analysis, product strategy, technical entrepreneurship"
+    ]
+  ],
+  "awards": [
+    {
+      "title": "Award of Excellence",
+      "date": "Jun 2026",
+      "org": "MotrixArena S2 3v3 RL Robot Soccer Challenge",
+      "kind": "Featured",
+      "project": "soccer",
+      "id": "motrixarena",
+      "iso": "2026-06-22",
+      "description": "I represented a company team in this challenge. I independently designed and implemented the reinforcement learning algorithms for our robots."
+    },
+    {
+      "title": "Best Use of Focused Interaction",
+      "date": "Dec 2025",
+      "org": "Meta Horizon · Mobile Genre Showdown Reloaded · US$50,000 category prize",
+      "kind": "Featured",
+      "project": "sudoku",
+      "iso": "2025-12",
+      "description": "Faye Fei and I won this category for Fungy Sudoku."
+    },
+    {
+      "title": "Most Inclusive Design Award",
+      "date": "Dec 2025",
+      "org": "University of British Columbia · Course project related to human–robot interaction",
+      "kind": "Featured",
+      "project": "",
+      "id": "inclusive"
+    },
+    {
+      "title": "2nd place · Best Use of Novita AI",
+      "date": "Jul 2025",
+      "org": "Zero Limits Hackathon · lablab.ai",
+      "kind": "Featured",
+      "project": "meadowdream"
+    },
+    {
+      "title": "Student Entrepreneurship Fund recipient",
+      "date": "Jul 2024",
+      "org": "Tsinghua University",
+      "kind": "Honor",
+      "project": ""
+    },
+    {
+      "title": "Gold Award",
+      "date": "Jun 2024",
+      "org": "Beijing University Student Entrepreneurship Competition",
+      "kind": "Honor",
+      "project": ""
+    },
+    {
+      "title": "First Prize",
+      "date": "May 2024",
+      "org": "Tsinghua University Entrepreneurship Course",
+      "kind": "Honor",
+      "project": ""
+    },
+    {
+      "title": "Best Concept",
+      "date": "Apr 2023",
+      "org": "UBC Game Development · End Year Showcase",
+      "kind": "Honor",
+      "project": "varan"
+    },
+    {
+      "title": "Dean’s List",
+      "date": "Dec 2024",
+      "org": "University of Washington, Seattle",
+      "kind": "Honor",
+      "project": "",
+      "iso": "2024-12"
+    },
+    {
+      "title": "Go Global Award · University of Washington exchange",
+      "date": "Sep 2024",
+      "org": "Issued by the University of British Columbia",
+      "kind": "Honor",
+      "project": ""
+    },
+    {
+      "title": "Go Global Award · Tsinghua University exchange",
+      "date": "Jan 2024",
+      "org": "Issued by the University of British Columbia",
+      "kind": "Honor",
+      "project": ""
+    },
+    {
+      "title": "Excellence Prize · Korean calligraphy",
+      "date": "Jun 2024",
+      "org": "First Korean Calligraphy Competition · Language Center, Tsinghua University",
+      "kind": "Honor",
+      "project": ""
+    },
+    {
+      "title": "Summer Abroad Award · UC Berkeley",
+      "date": "Jun 2023",
+      "org": "Issued by the University of British Columbia",
+      "kind": "Honor",
+      "project": ""
+    },
+    {
+      "title": "TCPS 2 · Research ethics",
+      "date": "Sep 2025",
+      "org": "Government of Canada",
+      "description": "Ethical Conduct for Research Involving Humans",
+      "kind": "Training",
+      "iso": "2025-09"
+    },
+    {
+      "title": "WHMIS · General audience",
+      "date": "Dec 2026",
+      "org": "University of British Columbia",
+      "description": "Workplace Hazardous Materials Information System",
+      "kind": "Training",
+      "iso": "2026-12"
+    },
+    {
+      "title": "Privacy and Information Security Training",
+      "date": "Sep 2025",
+      "org": "Allegis Group",
+      "description": "",
+      "kind": "Training",
+      "iso": "2025-09"
+    }
+  ],
+  "expertiseTitle": "Areas of expertise."
 };
 window.PROJECTS = [
   {
@@ -226,15 +446,19 @@ window.PROJECTS = [
     "title": "Fungy Sudoku",
     "year": "2025",
     "category": "Games & XR",
-    "brief": "A multiplayer puzzle that turns Sudoku into a race for points.",
+    "brief": "A shared puzzle in Meta Horizon Worlds. I worked on mobile controls and conducted user testing.",
     "keywords": "Meta Horizon, Mobile UI",
-    "tools": "Meta Horizon Worlds, Focused Interaction, custom UI",
-    "credit": "Chrysta Luo & Faye Fei",
-    "role": "Developer · Mobile interaction & Discord setup",
+    "tools": "Meta Horizon Worlds, Focused Interaction, Custom UI, User Testing",
+    "credit": "",
+    "role": "Developer · Mobile Interaction, User Testing & Community Setup",
     "summary": "On a shared Sudoku board, placing the right piece can give another player the winning move.",
     "recognition": "Best use of Focused Interaction",
     "event": "Meta Horizon · Mobile Genre Showdown: Reloaded",
     "notes": [
+      [
+        "My Contribution",
+        "I worked on mobile interaction with Faye Fei and set up the community spaces for the game."
+      ],
       [
         "The competition",
         "In December 2025, Faye Fei and I won Best use of Focused Interaction at Meta Horizon’s Mobile Genre Showdown Reloaded. The prize for our category was US$50,000."
@@ -246,6 +470,10 @@ window.PROJECTS = [
       [
         "Mobile controls",
         "Players can switch to a focused view to place or remove mushrooms. The shared board builds on the grid checks, camera controls and multiplayer synchronisation our team developed for Fungy Boom."
+      ],
+      [
+        "User Testing",
+        "I conducted user testing during development of Fungy Sudoku."
       ],
       [
         "Beyond the board",
@@ -281,7 +509,17 @@ window.PROJECTS = [
     "media": [],
     "related": [
       "boom"
-    ]
+    ],
+    "featured": 4,
+    "storyStack": "Meta Horizon Worlds · Focused Interaction · User Testing",
+    "page": true,
+    "indexable": true,
+    "slug": "fungy-sudoku",
+    "seoTitle": "Fungy Sudoku — Multiplayer Game Design",
+    "seoDescription": "Chrysta Luo and Faye Fei developed Fungy Sudoku in Meta Horizon Worlds. Chrysta worked on mobile interaction, conducted user testing and built the Discord server.",
+    "socialImage": "sudoku",
+    "projectType": "Multiplayer Game",
+    "team": "Chrysta Luo & Faye Fei"
   },
   {
     "id": "boom",
@@ -326,7 +564,8 @@ window.PROJECTS = [
     "related": [
       "sudoku",
       "infinutshell"
-    ]
+    ],
+    "storyStack": "Meta Horizon Worlds · TypeScript"
   },
   {
     "id": "pouring",
@@ -337,7 +576,7 @@ window.PROJECTS = [
     "year": "2026",
     "summary": "How can a robot tip a bottle without moving its opening away from the cup?",
     "tools": "C++17, ROS 2, MoveIt 2, Gazebo Classic",
-    "credit": "Chrysta Luo & Siran Liu",
+    "credit": "",
     "notes": [
       [
         "My work",
@@ -352,53 +591,116 @@ window.PROJECTS = [
         "If the gripper only turns in place, the bottle opening swings sideways. My planner rotates the bottle around a point above the detected rim. It checks the arm’s motion in one-degree steps and can switch axes if a path would collide or force a joint to jump."
       ],
       [
+        "Simulation results",
+        "All 60 main trials and 20 supplementary trials passed at a 150 mL target. The supplementary batch paired a mug with the viscous liquid model."
+      ],
+      [
         "Limits",
         "The robot had to return and release the bottle, finish within 5 mL of the target and spill at most 1 mL. The liquid was modelled, and trials reused some layouts. These results apply to the simulation."
       ]
     ],
     "media": [],
-    "role": "Robot motion, simulation & validation"
+    "role": "Robot motion, simulation & validation",
+    "featured": 1,
+    "question": "What should stay still during a pour?",
+    "research": "I plan the arm’s movement around the bottle opening, then check the pour against a 150 mL target in simulation.",
+    "storyStack": "ROS 2 · C++17 · MoveIt 2 · Gazebo Classic",
+    "page": true,
+    "indexable": true,
+    "slug": "vision-guided-pouring",
+    "seoTitle": "Vision-Guided Robotic Pouring",
+    "seoDescription": "Chrysta Luo built a simulated UR7e workcell and planned pouring motions with ROS 2 and MoveIt 2. Explore the pivot geometry and results from 80 Gazebo simulation trials.",
+    "socialImage": "pouring",
+    "projectType": "Engineering Simulation",
+    "team": "Chrysta Luo & Siran Liu"
   },
   {
     "id": "spin",
-    "title": "Swarm robots at play",
+    "title": "Swarm Robots at Play",
     "brief": "I prototype games with physical swarm robots.",
-    "year": "2026–",
+    "year": "2026 – Present",
     "category": "Robotics",
-    "keywords": "HRI, Game design",
-    "summary": "I explore movement and touch in human–robot interaction.",
-    "role": "Human–robot interaction research assistant",
-    "credit": "SPIN Lab · University of British Columbia · Jan 2026 – Present",
+    "keywords": "HRI, Game Design",
+    "summary": "Exploring playful human–robot interaction through physical swarm robots.",
+    "role": "Human–Robot Interaction Research Assistant",
+    "credit": "",
     "notes": [
       [
-        "My role",
-        "I design game mechanics and prototype robot characters for the lab."
+        "Research Question",
+        "How do players interpret a robot character’s movements and tactile cues during play?"
+      ],
+      [
+        "My Contribution",
+        "I design games that bring physical swarm robots into play at SPIN Lab."
+      ],
+      [
+        "Approach",
+        "I design robot characters and adapt each physical robot’s appearance to match its role in the game."
+      ],
+      [
+        "Evaluation",
+        "I collected user study data and coded open-ended responses about movement and touch."
       ]
     ],
     "media": [],
     "links": [],
-    "tools": "Game development, physical prototyping"
+    "tools": "Game Development, Physical Prototyping, User Studies, Qualitative Coding",
+    "featured": 3,
+    "question": "What makes a robot feel like a character?",
+    "research": "At SPIN Lab, I prototype game mechanics with physical swarm robots to explore movement and touch.",
+    "page": true,
+    "indexable": true,
+    "slug": "swarm-robotics-hri",
+    "seoTitle": "Swarm Robotics and Human–Robot Interaction",
+    "seoDescription": "At UBC’s SPIN Lab, Chrysta Luo designs games with physical swarm robots and studies how players interpret movement and touch.",
+    "socialImage": "spin",
+    "institution": "University of British Columbia",
+    "projectType": "Academic Research"
   },
   {
     "id": "copilot",
     "title": "AI Copilot Blind",
-    "brief": "I built speech output for an accessible workplace assistant.",
+    "brief": "I developed speech output for an accessibility research project at Tsinghua University.",
     "year": "2024",
     "category": "AI & Data",
     "searchTags": "Accessibility, assistive technology",
-    "keywords": "Python, TTS, UX research",
-    "summary": "What makes an audio description useful to someone at work?",
-    "role": "AI developer · Speech and user research",
-    "credit": "Tsinghua University · Jan – Jul 2024",
+    "keywords": "Python, TTS, UX Research",
+    "summary": "An accessible workplace assistant reads image descriptions aloud.",
+    "role": "AI Developer",
+    "credit": "",
     "notes": [
       [
-        "My role",
-        "I developed and tested the text-to-speech component for spoken image descriptions."
+        "Research Question",
+        "How clearly and how quickly can a workplace assistant read an image description aloud?"
+      ],
+      [
+        "My Contribution",
+        "I developed and tested the text-to-speech component of AI Copilot Blind."
+      ],
+      [
+        "Approach",
+        "My Python component received a written image description and converted it to speech."
+      ],
+      [
+        "Evaluation",
+        "I listened for pronunciation errors and tested the delay before the first spoken word."
       ]
     ],
     "media": [],
     "links": [],
-    "tools": "Python, text-to-speech, usability testing"
+    "tools": "Python, Text-to-Speech, Speech Synthesis, Pronunciation Testing, First-Word Latency Testing, Usability Testing",
+    "featured": 6,
+    "question": "When should an image start speaking?",
+    "research": "At Tsinghua University, I tested pronunciation and the delay before the first spoken word in AI Copilot Blind.",
+    "storyStack": "Python · Text-to-speech",
+    "page": true,
+    "indexable": true,
+    "slug": "ai-copilot-blind",
+    "seoTitle": "AI Copilot Blind — Accessible Text-to-Speech",
+    "seoDescription": "For AI Copilot Blind, an accessibility research project at Tsinghua University, Chrysta Luo built Python speech synthesis and tested pronunciation and first-word latency.",
+    "socialImage": "copilot",
+    "institution": "Tsinghua University",
+    "projectType": "Academic Research Project"
   },
   {
     "id": "damgeeks",
@@ -475,7 +777,15 @@ window.PROJECTS = [
     "media": [],
     "related": [
       "infinutshell"
-    ]
+    ],
+    "featured": 5,
+    "storyStack": "Unity · Android · Meta Quest",
+    "page": true,
+    "indexable": true,
+    "slug": "blooming-conductor",
+    "seoTitle": "Blooming Conductor — Hand-Tracked VR Rhythm Game",
+    "seoDescription": "Explore Chrysta Luo’s Unity builds, beatmaps and user testing for a Meta Quest rhythm game played with hand gestures.",
+    "socialImage": "blooming"
   },
   {
     "id": "coralcoro",
@@ -502,42 +812,48 @@ window.PROJECTS = [
       ]
     ],
     "media": [],
-    "role": "XR game designer & developer",
-    "tools": "Unity, Meta Quest 3, hand tracking",
+    "role": "XR Game Designer & Developer",
+    "tools": "Unity, Meta Quest 3, Hand Tracking",
     "links": [
       [
         "Watch Coral Coro on YouTube",
         "https://www.youtube.com/watch?v=Fss_ZwptdBo"
       ]
-    ]
+    ],
+    "storyStack": "Unity · Meta Quest 3 · Hand tracking"
   },
   {
     "id": "meadowdream",
-    "keywords": "SwiftUI, Swift",
-    "brief": "An iOS journal for dreams, emotions and recurring patterns.",
+    "keywords": "SwiftUI, UI/UX Design, Novita AI",
+    "brief": "I proposed and designed an iOS dream journal with optional AI interpretation.",
     "title": "Meadow Dream",
     "category": "Web & Apps",
     "searchTags": "Mobile app, AI, iOS",
     "year": "2025",
     "summary": "How do you capture a dream before it fades, without stopping to analyse it?",
-    "tools": "SwiftUI, Firebase, Novita AI, Trae IDE",
+    "tools": "Product Planning, UI/UX Design, SwiftUI, Firebase, Novita AI, Trae IDE, Functional Testing",
     "credit": "MeadowHub Studio · Trae AI IDE · Zero Limits Hackathon · June 2025",
     "notes": [
       [
-        "Capture first",
-        "Our team designed an iOS journal with text and voice entry. A person can record a dream, tag a feeling and come back later to see recurring patterns."
+        "My contribution",
+        "I proposed Meadow Dream, planned the full feature set and designed the user experience and interface. I contributed to SwiftUI development and helped integrate Novita AI."
       ],
       [
-        "Optional AI",
-        "The journal separates saving from interpretation. Novita AI generates a reading only when the user asks for one."
+        "Write first, interpret later",
+        "We separated journaling from interpretation. You can write down a dream, tag a feeling and return to it later. Novita AI generates a reading only when you ask for one."
       ],
       [
-        "Recognition",
-        "Meadow Dream took second place in the Best Use of Novita AI category at the 2025 Zero Limits Hackathon."
+        "Functional testing",
+        "I tested the app’s functions myself and helped present the project."
+      ],
+      [
+        "Team recognition",
+        "Our team took second place in the Best Use of Novita AI category at the 2025 Zero Limits Hackathon."
       ]
     ],
     "media": [],
-    "role": "Team Meadow Dream",
+    "role": "Product Planning · UI/UX Design · iOS Development · AI Integration",
+    "team": "Team Meadow Dream",
     "recognition": "Best Use of Novita AI",
     "awardLabel": "2nd place",
     "links": [
@@ -557,7 +873,8 @@ window.PROJECTS = [
         "Category results",
         "https://www.linkedin.com/posts/lablab-ai_drumroll-please-the-zero-limit-hackathon-activity-7350584884576370689-n9_L"
       ]
-    ]
+    ],
+    "storyStack": "SwiftUI · Firebase · Novita AI"
   },
   {
     "id": "meadowverse",
@@ -599,7 +916,7 @@ window.PROJECTS = [
       ]
     ],
     "media": [],
-    "role": "Founder, CEO & AI developer"
+    "role": "Founder, CEO & AI Developer"
   },
   {
     "id": "agentteam",
@@ -610,7 +927,7 @@ window.PROJECTS = [
     "searchTags": "Product design",
     "keywords": "Trae, Novita AI, Flutter",
     "summary": "How can a small team move from a product brief to a mobile interface?",
-    "role": "AI agent team builder & project manager",
+    "role": "AI Agent Team Builder & Project Manager",
     "credit": "MeadowHub Studio · Jun – Aug 2025",
     "notes": [
       [
@@ -722,7 +1039,7 @@ window.PROJECTS = [
       ]
     ],
     "media": [],
-    "role": "UI design",
+    "role": "UI Design",
     "tools": "Unity, Adobe Photoshop",
     "links": [
       [
@@ -738,10 +1055,10 @@ window.PROJECTS = [
     "year": "2022–23",
     "brief": "I adapted 3D assets and helped design and playtest puzzles.",
     "summary": "Our 3D puzzle game won Best Concept at the 2023 UBC Game Development End Year Showcase.",
-    "role": "Art & 3D game developer",
+    "role": "Art & 3D Game Developer",
     "credit": "UBC Game Development · Vancouver · Oct 2022 – May 2023",
     "keywords": "3D art, Puzzle design",
-    "tools": "3D asset integration, systems design, playtesting",
+    "tools": "3D Asset Integration, Puzzle Design, Playtesting",
     "recognition": "Best Concept",
     "event": "UBC Game Development · 2023 End Year Showcase",
     "notes": [
@@ -764,7 +1081,8 @@ window.PROJECTS = [
         "UBC showcase video",
         "https://www.youtube.com/watch?v=X0S7YNX0KZw"
       ]
-    ]
+    ],
+    "storyStack": "3D asset integration · Puzzle design · Playtesting"
   },
   {
     "id": "mentaimage",
@@ -806,7 +1124,7 @@ window.PROJECTS = [
     "category": "Film & 3D",
     "keywords": "Meadowverse, Screenwriting, Directing, Acting, Editing, Voice-over",
     "summary": "What happens to a sense of identity when an AI becomes a companion in a virtual world?",
-    "role": "Creative lead, co-director & actor",
+    "role": "Creative Lead, Co-Director & Actor",
     "credit": "MeadowHub Studio · Jan – Apr 2025",
     "notes": [
       [
@@ -821,7 +1139,8 @@ window.PROJECTS = [
         "https://www.youtube.com/watch?v=l64DbHXA_ac"
       ]
     ],
-    "tools": ""
+    "tools": "",
+    "storyStack": "Screenwriting · Co-direction · Editing · Voice-over"
   },
   {
     "id": "freshdirect",
@@ -867,5 +1186,50 @@ window.PROJECTS = [
     "media": [],
     "links": [],
     "tools": ""
+  },
+  {
+    "id": "soccer",
+    "title": "RL Robot Soccer Challenge",
+    "category": "Robotics",
+    "year": "2026",
+    "brief": "I designed and implemented the reinforcement learning algorithms for a team of simulated soccer robots.",
+    "keywords": "Reinforcement learning, Embodied AI",
+    "tools": "Reinforcement Learning, Robot Simulation",
+    "role": "Reinforcement learning algorithm design and implementation",
+    "credit": "Team entry · MotrixArena S2 · June 2026",
+    "summary": "How can simulated robots learn to play in a three-on-three match?",
+    "recognition": "Award of Excellence",
+    "event": "MotrixArena S2 3v3 RL Robot Soccer Challenge",
+    "awardLabel": "Team award",
+    "media": [],
+    "links": [],
+    "notes": [
+      [
+        "The setting",
+        "I represented a company team in the MotrixArena S2 3v3 RL Robot Soccer Challenge. The competition brought embodied intelligence into a simulated soccer match."
+      ],
+      [
+        "My contribution",
+        "I independently designed the reinforcement learning algorithms and implemented them for the robots."
+      ],
+      [
+        "Team result",
+        "Our entry received the Award of Excellence in June 2026. The result is a competition distinction, not a measure of performance on physical robots."
+      ]
+    ],
+    "related": [
+      "pouring",
+      "spin"
+    ],
+    "featured": 2,
+    "question": "How can robots learn to play together?",
+    "research": "I explored reinforcement learning in a simulated three-on-three soccer competition.",
+    "page": true,
+    "indexable": true,
+    "slug": "reinforcement-learning-robot-soccer",
+    "seoTitle": "Reinforcement Learning for Robot Soccer",
+    "seoDescription": "Chrysta Luo independently designed and implemented reinforcement learning algorithms for a team entry in the MotrixArena S2 simulated 3v3 robot soccer challenge.",
+    "socialImage": "soccer",
+    "projectType": "Industry Competition · Company Team"
   }
 ];
