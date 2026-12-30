@@ -323,7 +323,7 @@ window.PROFILE = {
       "project": "soccer",
       "id": "motrixarena",
       "iso": "2026-06-22",
-      "description": "I represented a company team in this challenge. I independently designed and implemented the reinforcement learning algorithms for our robots."
+      "description": "I represented an industry team in this challenge. I independently designed and implemented the reinforcement learning algorithms for our robots."
     },
     {
       "title": "Best Use of Focused Interaction",
@@ -443,6 +443,7 @@ window.PROFILE = {
 window.PROJECTS = [
   {
     "id": "sudoku",
+    "impact": "Winner · US$50K Meta Horizon",
     "title": "Fungy Sudoku",
     "year": "2025",
     "category": "Games & XR",
@@ -571,6 +572,7 @@ window.PROJECTS = [
     "id": "pouring",
     "keywords": "C++17, ROS 2, MoveIt 2",
     "brief": "I planned the arm’s motion and ran 80 simulation trials.",
+    "impact": "60/60 + 20/20 trials",
     "title": "Vision-guided pouring",
     "category": "Robotics",
     "year": "2026",
@@ -1189,6 +1191,7 @@ window.PROJECTS = [
   },
   {
     "id": "soccer",
+    "impact": "Award of Excellence · MotrixArena S2",
     "title": "RL Robot Soccer Challenge",
     "category": "Robotics",
     "year": "2026",
@@ -1206,7 +1209,7 @@ window.PROJECTS = [
     "notes": [
       [
         "The setting",
-        "I represented a company team in the MotrixArena S2 3v3 RL Robot Soccer Challenge. The competition brought embodied intelligence into a simulated soccer match."
+        "I represented an industry team in the MotrixArena S2 3v3 RL Robot Soccer Challenge. The competition brought embodied intelligence into a simulated soccer match."
       ],
       [
         "My contribution",
@@ -1230,6 +1233,6 @@ window.PROJECTS = [
     "seoTitle": "Reinforcement Learning for Robot Soccer",
     "seoDescription": "Chrysta Luo independently designed and implemented reinforcement learning algorithms for a team entry in the MotrixArena S2 simulated 3v3 robot soccer challenge.",
     "socialImage": "soccer",
-    "projectType": "Industry Competition · Company Team"
+    "projectType": "Industry team"
   }
 ];
