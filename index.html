@@ -4,63 +4,82 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101113">
-<script>
-  // Set the palette before loading styles, including in the standalone HTML.
-  (() => {
-    const key = 'chrysta.portfolio.theme';
-    const root = document.documentElement;
-    const bar = document.querySelector('meta[name="theme-color"]');
-    function apply(mode) {
-      root.dataset.theme = mode;
-      bar.content = mode === 'light' ? '#ffffff' : '#101113';
+<script id="palette">(function initPalette(){
+  const root=document.documentElement, key='chrysta.portfolio.theme';
+  const bar=document.querySelector('meta[name="theme-color"]');
+  const system=window.matchMedia?.('(prefers-color-scheme: light)');
+  let choice,button;
+  try { choice=localStorage.getItem(key); } catch {}
+  if(!['light','dark'].includes(choice)) choice=null;
+  function paint(){
+    const mode=choice || (system?.matches?'light':'dark');
+    root.dataset.theme=mode;
+    root.style.colorScheme=mode;
+    if(bar)bar.content=mode==='light'?'#ffffff':'#101113';
+    if(button){
+      button.setAttribute('aria-pressed',String(mode==='dark'));
+      button.title='Switch to '+(mode==='light'?'dark':'light')+' mode';
     }
-    try {
-      if (localStorage.getItem(key) === 'light') apply('light');
-    } catch { /* Local files may have no persistent storage. */ }
-    document.addEventListener('DOMContentLoaded', () => {
-      const button = document.getElementById('theme');
-      const next = () => root.dataset.theme === 'dark' ? 'light' : 'dark';
-      function label() {
-        button.title = 'Switch to ' + next() + ' mode';
-        button.setAttribute('aria-label', button.title);
-      }
-      button.addEventListener('click', () => {
-        apply(next());
-        label();
-        try { localStorage.setItem(key, root.dataset.theme); } catch { /* Keep the in-page choice. */ }
-      });
-      label();
+  }
+  paint();
+  system?.addEventListener?.('change',paint);
+  document.addEventListener('DOMContentLoaded',()=>{
+    button=document.getElementById('theme');
+    if(!button)return;
+    paint();
+    button.addEventListener('click',()=>{
+      choice=root.dataset.theme==='light'?'dark':'light';
+      paint();
+      try {localStorage.setItem(key,choice)} catch {}
     });
-  })();
-</script>
-<meta name="description" content="Chrysta Luo is a creative technologist working across robotics, AI and XR. Explore interactive robot simulations, games, websites and films.">
-<title>Chrysta Luo — Portfolio</title>
+  });
+})();</script>
+<meta name="description" content="Explore Chrysta Luo’s work in human-centered AI, robotics simulation and XR through an interactive UR7e arm, research projects, games and films.">
+<link rel="canonical" href="https://chrystaluo.github.io/">
+<title>Chrysta Luo — Creative Technologist | AI, Robotics &amp; XR</title>
 <meta property="og:site_name" content="Chrysta Luo">
-<meta property="og:title" content="Chrysta Luo — Portfolio">
-<meta property="og:description" content="Chrysta Luo is a creative technologist working across robotics, AI and XR. Explore interactive robot simulations, games, websites and films.">
+<meta property="og:title" content="Chrysta Luo — Creative Technologist | AI, Robotics &amp; XR">
+<meta property="og:description" content="Explore Chrysta Luo’s work in human-centered AI, robotics simulation and XR through an interactive UR7e arm, research projects, games and films.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://chrystaluo.github.io/">
-<meta property="og:image" content="https://chrystaluo.github.io/art/arm.png">
-<meta property="og:image:alt" content="A UR7e robot pouring into a cup">
+<meta property="og:image" content="https://chrystaluo.github.io/social/home.jpg">
+<meta property="og:image:alt" content="Chrysta Luo · Creative Technologist with a UR7e illustration">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image:alt" content="Chrysta Luo · Creative Technologist with a UR7e illustration">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Chrysta Luo — Portfolio">
-<meta name="twitter:description" content="Chrysta Luo is a creative technologist working across robotics, AI and XR. Explore interactive robot simulations, games, websites and films.">
-<meta name="twitter:image" content="https://chrystaluo.github.io/art/arm.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Chrysta Luo","url":"https://chrystaluo.github.io/","sameAs":["https://github.com/cluo0005","https://linkedin.com/in/c-luoai","https://devpost.com/cluo0005"]}</script>
+<meta name="twitter:title" content="Chrysta Luo — Creative Technologist | AI, Robotics &amp; XR">
+<meta name="twitter:description" content="Explore Chrysta Luo’s work in human-centered AI, robotics simulation and XR through an interactive UR7e arm, research projects, games and films.">
+<meta name="twitter:image" content="https://chrystaluo.github.io/social/home.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://chrystaluo.github.io/#person","name":"Chrysta Luo","jobTitle":"Creative Technologist","knowsAbout":["Human-Centered AI","Robotics Simulation","Human–Robot Interaction","XR","Interaction Design","Accessible AI","Software Engineering","Human–Computer Interaction","Product Design"],"url":"https://chrystaluo.github.io/","sameAs":["https://github.com/cluo0005","https://linkedin.com/in/c-luoai","https://devpost.com/cluo0005"]}</script>
 <link rel="icon" type="image/svg+xml" href="mark.svg">
+<link rel="preload" href="fonts/DM-Sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="trials.css">
 <link rel="stylesheet" href="studio.css">
 <script defer src="projects.js"></script>
 <script defer src="additions.js"></script>
 <script defer src="trials.js"></script>
+<script defer src="facts.js"></script>
 <script defer src="app.js"></script>
 <script defer src="pivot.js"></script>
 <script defer src="journey.js"></script>
-<script defer src="arm.js"></script>
+<script>
+  // Give text and the static illustration a paint before initializing WebGL.
+  document.addEventListener('DOMContentLoaded', () => {
+    const loadArm = () => {
+      const script = document.createElement('script');
+      script.src = new URL('arm.js',document.baseURI).href;
+      document.head.append(script);
+    };
+    document.fonts.ready.then(() => requestAnimationFrame(() => requestAnimationFrame(loadArm)));
+  }, {once:true});
+</script>
 <script defer src="studio.js"></script>
 
-<noscript><style>.filmPicker,#mosaic .pick,#mosaic .previewFilm{display:none!important} .screenLayout{display:block!important} #mosaic .sources{display:block} #mosaic .poster{display:block;aspect-ratio:auto} #mosaic{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))} #mosaic .poster{grid-area:auto} .sources h3{padding:16px 0 6px}.tools,button,.machineBar,.dots,.pivot,.hint,.noteSmall{display:none!important}.plot{display:block}.reading{margin:20px 0}.simple article{padding:24px 0;border-top:1px solid var(--rule)}.simple p{margin:10px 0}.simple a{display:inline-block;margin:5px 15px 0 0;color:var(--accent)}</style></noscript>
+<noscript><link rel="stylesheet" href="noscript.css"></noscript>
+
 </head>
 <body id="top">
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
@@ -72,26 +91,31 @@
 <a class="skip" href="#work">Skip to projects</a>
 <div class="wrap">
 <header>
-<a class="mark" href="#top" aria-label="Chrysta Luo home">C<span>/</span>L</a>
-<button type="button" id="theme" aria-label="Switch to light mode">
+<a class="mark" href="#top" aria-label="C / L · Chrysta Luo home">C<span>/</span>L</a>
+<button type="button" id="theme" aria-label="Dark mode" aria-pressed="true">
   <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>
   <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>
 </button>
-<nav aria-label="Main">
-<a href="#screen" class="storiesLink">Videos</a>
-<a href="#stories" class="longStories">Stories</a>
+<button id="openMenu" aria-expanded="false" aria-controls="navigation" type="button" hidden>Menu</button>
+<nav id="navigation" aria-label="Main">
+<a href="#featured">Work</a>
+<a href="#research">Research</a>
+<a href="#screen">Videos</a>
+<a href="#honors">Awards</a>
+<a href="#about">About</a>
 <a href="#work">Projects</a>
-<a href="#honors" class="honorsLink">Awards</a>
-<a href="#experience" class="historyLink">Experience</a>
 <a class="touch" href="#contact">Contact <svg><use href="#ext"/></svg></a>
 </nav>
 </header>
 <main>
 <section class="hero" aria-labelledby="name">
 <div class="intro">
-<div class="label"><span class="signal"></span> Creative technologist</div>
+<div class="label"><span class="signal"></span><!-- start identity -->
+Creative technologist · AI, robotics &amp; XR
+<!-- end identity --></div>
 <h1 id="name">Chrysta <em>Luo</em><span>.</span></h1>
-<p id="bio">I build AI tools and XR games, design websites and study how people interact with robots.</p>
+<p id="bio">Building intelligent systems for better living.</p>
+<div class="heroLinks"><a href="#featured">Explore my work ↓</a><a href="#contact">Get in touch ↗</a></div>
 <button type="button" id="tryArm" aria-controls="armStudio" hidden>
  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h4m4 0h12M2 12h12m4 0h4M2 18h6m4 0h10"/><circle cx="8" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg>
  Control all 6 joints
@@ -121,18 +145,20 @@
      <span>Cup position</span>
      <div><button type="button" data-cup="0" aria-pressed="false">Near</button><button type="button" data-cup="1" aria-pressed="true">Mid</button><button type="button" data-cup="2" aria-pressed="false">Far</button></div>
    </div>
+   <button id="jointToggle" aria-controls="jointBank" aria-expanded="true" hidden>Adjust six joints</button>
    <div id="jointBank" role="group" aria-label="Six joint angles"></div>
-   <div class="labFeedback" id="labFeedback" aria-live="polite">Interactive simulation · Motion and fill are illustrative.</div>
+   <div class="labFeedback" id="labFeedback" aria-live="polite">Illustrative motion and fill.</div>
    <div class="labActions">
     <button id="runArm" type="button">Start pour</button>
     <button id="resetArm" type="button">Reset</button>
    </div>
+   <a class="labStudy" href="#case-pouring">How the simulation works ↗</a>
   </div>
  </div>
 </div>
 <div class="machine">
 <div aria-hidden="true" class="grid"></div><div class="armshadow"></div>
-<img class="static" src="art/arm.png" alt="An illustrated UR7e tilts a bottle above a regular cup in a Gazebo trial">
+<img class="static" fetchpriority="high" src="art/arm-small.webp" alt="An illustrated UR7e tilts a bottle above a regular cup in a Gazebo trial">
 <canvas id="arm" tabindex="-1" aria-label="Illustrative UR7e motion based on a Gazebo run. Drag or use arrow keys to orbit. Home resets the view."></canvas>
 <div class="orbit" aria-hidden="true">
   <svg viewBox="0 0 36 24">
@@ -150,6 +176,157 @@
 <button aria-haspopup="dialog" data-story="pouring" class="captionLink">Vision-guided pouring <svg><use href="#ext"/></svg></button></div>
 <div class="armControls"><button id="playPour" type="button">Replay</button><button id="homeView" aria-label="Reset animation and camera" title="Reset view"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button></div>
 </div></div>
+</section>
+<!-- start features -->
+<section id="featured" class="folio"><div class="sectionLine"><h2>Featured <em>work.</em></h2><a class="study" href="#work">Browse all projects ↓</a></div><div class="selections"><a href="#case-pouring" class="selection"><img src="art/pour02-small.webp" alt="UR7e arm and mug in the Gazebo simulation" loading="lazy" decoding="async"><div><span class="kicker">Robotics / 2026</span><h3>Vision-guided pouring <span aria-hidden="true">↗</span></h3><p>I planned the arm’s motion and ran 80 simulation trials.</p></div></a><a href="#case-soccer" class="selection"><div><span class="kicker">Robotics / 2026</span><h3>RL Robot Soccer Challenge <span aria-hidden="true">↗</span></h3><p>I designed and implemented the reinforcement learning algorithms for a team of simulated soccer robots.</p></div></a><a href="#case-spin" class="selection"><div><span class="kicker">Robotics / 2026 – Present</span><h3>Swarm Robots at Play <span aria-hidden="true">↗</span></h3><p>I prototype games with physical swarm robots.</p></div></a><a href="#case-sudoku" class="selection"><img src="art/sudoku.jpg" alt="Fungy Sudoku game board" loading="lazy" decoding="async"><div><span class="kicker">Games &amp; XR / 2025</span><h3>Fungy Sudoku <span aria-hidden="true">↗</span></h3><p>A shared puzzle in Meta Horizon Worlds. I worked on mobile controls and conducted user testing.</p></div></a><a href="#case-blooming" class="selection"><img src="art/blooming1-small.webp" alt="Blooming Conductor rhythm game" loading="lazy" decoding="async"><div><span class="kicker">Games &amp; XR / 2025–26</span><h3>Blooming Conductor <span aria-hidden="true">↗</span></h3><p>I built Android APKs, designed beatmaps and took part in user testing.</p></div></a><a href="#case-copilot" class="selection"><div><span class="kicker">AI &amp; Data / 2024</span><h3>AI Copilot Blind <span aria-hidden="true">↗</span></h3><p>I developed speech output for an accessibility research project at Tsinghua University.</p></div></a></div><div class="pageLinks"><strong>Full case studies</strong><a class="study" data-full="sudoku" href="projects/fungy-sudoku/index.html">Fungy Sudoku ↗</a><a class="study" data-full="pouring" href="projects/vision-guided-pouring/index.html">Vision-guided pouring ↗</a><a class="study" data-full="spin" href="projects/swarm-robotics-hri/index.html">Swarm Robots at Play ↗</a><a class="study" data-full="copilot" href="projects/ai-copilot-blind/index.html">AI Copilot Blind ↗</a><a class="study" data-full="blooming" href="projects/blooming-conductor/index.html">Blooming Conductor ↗</a><a class="study" data-full="soccer" href="projects/reinforcement-learning-robot-soccer/index.html">RL Robot Soccer Challenge ↗</a></div></section>
+<!-- end features -->
+<!-- start research -->
+<section id="research" class="folio split"><div><h2>Research <em>questions.</em></h2><ul class="labs"><li><a href="#role-0">PRIME Robotics Lab · UBC Mechanical Engineering <span aria-hidden="true">↓</span></a><small>Robotics Research Assistant</small></li><li><a href="#role-2">SPIN Lab · University of British Columbia <span aria-hidden="true">↓</span></a><small>Human–Robot Interaction Research Assistant</small></li><li><a href="#role-3">Tsinghua University <span aria-hidden="true">↓</span></a><small>AI Developer · AI Copilot Blind</small></li></ul></div><div class="topics"><article><small>Engineering Simulation</small><h3>What should stay still during a pour?</h3><p>I plan the arm’s movement around the bottle opening, then check the pour against a 150 mL target in simulation.</p><a class="study" href="#case-pouring">Vision-guided pouring <span aria-hidden="true">↗</span></a> <a class="study" href="#story-pouring">Compare pivots ↓</a></article><article><small>Industry Competition · Company Team</small><h3>How can robots learn to play together?</h3><p>I explored reinforcement learning in a simulated three-on-three soccer competition.</p><a class="study" href="#case-soccer">RL Robot Soccer Challenge <span aria-hidden="true">↗</span></a></article><article><small>Academic Research</small><h3>What makes a robot feel like a character?</h3><p>At SPIN Lab, I prototype game mechanics with physical swarm robots to explore movement and touch.</p><a class="study" href="#case-spin">Swarm Robots at Play <span aria-hidden="true">↗</span></a></article><article><small>Academic Research Project</small><h3>When should an image start speaking?</h3><p>At Tsinghua University, I tested pronunciation and the delay before the first spoken word in AI Copilot Blind.</p><a class="study" href="#case-copilot">AI Copilot Blind <span aria-hidden="true">↗</span></a></article></div></section>
+<!-- end research -->
+<section id="stories" aria-label="Project stories">
+<div class="chapterBar" hidden>
+<label for="chapterSelect">Selected <em>stories.</em></label>
+<div><select id="chapterSelect"></select><button id="priorStory" aria-label="Previous story">←</button><button id="followingStory" aria-label="Next story">→</button></div>
+</div>
+<div class="passage chapter" id="story-pouring" data-chapter="UR7e pouring">
+<div class="passageText">
+<div class="label">01 &nbsp; / &nbsp; Motion planning</div>
+<div class="storyStack">ROS 2 · C++17 · MoveIt 2 · Gazebo Classic</div>
+<h2>Keep the spout <em>still.</em></h2>
+<p>My UR7e planner moves the gripper as the bottle tilts. That keeps the opening over the cup, even as the bottle turns.</p>
+<p class="hint">Switch between Grip and Spout at the same tilt. The dot shows where a vertical line from the opening meets the rim plane.</p>
+<p class="noteSmall">Side view · regular cup · ideal geometry, no fluid dynamics</p>
+<div class="storyActions"><button class="storyLink" data-story="pouring">See the trial data <svg aria-hidden="true"><use href="#arr"/></svg></button><button data-watch="pouring" type="button">5 recordings <svg aria-hidden="true" class="solid" viewBox="0 0 24 24"><path d="M6 3L21 12L6 21Z"/></svg></button></div>
+</div>
+<figure class="pivot">
+ <div class="diagramHead">
+  <span class="label">Pivot</span>
+  <div class="switch" role="group" aria-label="Choose rotation point">
+   <button type="button" data-pivot="grip" aria-pressed="false">Grip</button>
+   <button type="button" data-pivot="spout" aria-pressed="true">Spout</button>
+  </div>
+ </div>
+ <svg class="schema" viewBox="0 0 410 322" role="img" aria-labelledby="description">
+  <title id="description">A fixed spout keeps the opening above the ideal cup centre.</title>
+  <defs>
+   <pattern id="mesh" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".86" fill="#7f899b" opacity=".5" stroke="none"/></pattern>
+   <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#53647c"/><stop offset=".3" stop-color="#354358"/><stop offset="1" stop-color="#22252d"/></linearGradient>
+  </defs>
+  <path d="M0 0H410V322H0Z" stroke="none" fill="url(#mesh)"/>
+  <g stroke-width="1" stroke="#98999b">
+   <path d="M214 16V298" stroke-dasharray="4 5"/>
+   <path d="M125 298H303"/>
+   <path d="M187.333 231.333L187.733 239.667L188.6 248L189.733 256.333L191.133 264.667L192.933 273L195.067 281.333L197.6 289.667L201.067 298H226.933L230.4 289.667L232.933 281.333L235.067 273L236.867 264.667L238.267 256.333L239.4 248L240.267 239.667L240.667 231.333" fill="#ffffff0b" stroke="#e5e5e9" stroke-width="2"/>
+   <path d="M187.333 231.333H240.667" stroke-width="1" stroke-dasharray="4 3"/>
+   <path d="M241 231.333H279M241 298H279M274 231.333V298" stroke="#7d8795"/>
+   <text x="284" y="268">100 mm</text>
+   <path d="M183 231.333H32M36 231.333V74.667M32 74.667H51" stroke="#7d8795"/>
+   <text id="clearance" transform="translate(26 153) rotate(-90)" text-anchor="middle">235 mm</text>
+   <path id="track" d="M214 154.667A80 80 0 0 1 157.43 131.235" stroke="var(--accent)" stroke-dasharray="3 4"/>
+  </g>
+  <g id="bottle" transform="translate(214 74.667) rotate(45)" stroke="#eee" stroke-linejoin="round">
+   <path d="M-5.8 0L-12.333 18.333L-18.467 36.667L-21.4 55V73.333L-23.333 91.667V128.333L-22.333 146.667H22.333L23.333 128.333V91.667L21.4 73.333V55L18.467 36.667L12.333 18.333L5.8 0Z" fill="url(#metal)"/>
+   <path d="M-23.333 119H23.333M-23.333 123H23.333" stroke="var(--accent)" stroke-width="1.4"/>
+   <path d="M-7 0H7" stroke-width="3" stroke-linecap="round"/>
+   <circle cx="0" cy="80" r="9" stroke="#acb4bf" fill="#121416"/>
+   <circle cx="0" cy="80" r="3" stroke="#acb4bf"/>
+  </g>
+  <path id="projection" d="M214 74.667V231.333" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4"/>
+  <circle id="landing" cx="214" cy="231.333" r="4" stroke="none" fill="var(--accent)"/>
+  <g id="pin" transform="translate(214 74.667)" stroke="var(--accent)">
+    <circle r="13" stroke-width="1.4"/>
+    <circle r="5" fill="var(--accent)" stroke="#181b1f" stroke-width="1"/>
+  </g>
+  <text id="pinName" x="233" y="62">PIVOT</text>
+ </svg>
+ <div class="slide">
+  <label for="tilt">Tilt</label><input id="tilt" type="range" min="0" max="57.3" value="45" step="0.1"><output for="tilt" id="angle">45°</output>
+ </div>
+ <figcaption id="explain">0 mm from centre · inside the 40 mm rim radius</figcaption>
+</figure>
+
+<div class="plot">
+<div class="label">Simulated pours · 150 mL</div>
+<div class="reading">60<span>/60</span></div>
+<div class="dots" aria-hidden="true"></div>
+<div class="plotFooter"><span>Main trials passed</span><span>20/20 supplementary trials passed</span></div>
+</div>
+</div>
+<div class="story dream chapter" id="story-meadowdream" data-chapter="Meadow Dream">
+<div class="storyCopy"><span class="label">02 &nbsp; / &nbsp; Mobile &amp; AI</span>
+<div class="storyStack">SwiftUI · Firebase · Novita AI</div>
+<h2>Before the <br>dream <em>fades.</em></h2>
+<p>I wanted to write down a dream before trying to make sense of it. I proposed Meadow Dream, planned its features and designed the interface. Our iOS app lets you ask for an AI reading later.</p>
+<div class="prize"><b>2nd place</b> &nbsp; Best Use of Novita AI · Zero Limits Hackathon</div>
+<div class="storyActions"><button class="storyLink" data-story="meadowdream">Meadow Dream <svg><use href="#arr"/></svg></button>
+<a href="https://www.youtube.com/watch?v=Twsl4xqPNtc" target="_blank" rel="noopener">Watch demo ↗</a></div></div>
+<button class="artwork" data-story="meadowdream" aria-label="Read about Meadow Dream"><span class="print"><img src="art/meadow.jpg" alt="Meadow Dream iOS app on the team's night-sky submission cover" loading="lazy" decoding="async"></span></button>
+</div>
+<div class="story puzzle chapter" id="story-sudoku" data-chapter="Fungy Sudoku">
+<div class="storyCopy"><span class="label">03 &nbsp; / &nbsp; Multiplayer games</span>
+<div class="storyStack">Meta Horizon Worlds · Focused Interaction · User Testing</div>
+<h2>Who gets the <br><em>last move?</em></h2>
+<p>In Fungy Sudoku, the person who places the last mushroom in a row takes the bonus. Faye Fei and I built the shared board. I worked on mobile controls and conducted user testing.</p>
+<div class="prize"><b>Winner</b> &nbsp; Meta Horizon · Best use of Focused Interaction</div>
+<div class="storyActions"><button class="storyLink" data-story="sudoku">Fungy Sudoku <svg><use href="#arr"/></svg></button>
+<button type="button" data-watch="sudoku" aria-label="Watch the Fungy Sudoku demo and community reel">Watch demo <svg class="solid" aria-hidden="true"><use href="#watchIcon"/></svg></button></div></div>
+<button class="artwork" data-story="sudoku" aria-label="Read about Fungy Sudoku"><span class="print"><img src="art/sudoku.jpg" alt="Multiplayer board from the Fungy Sudoku team demo" loading="lazy" decoding="async"></span></button>
+</div>
+<article class="chapter fungyStudio" id="story-boom" data-chapter="Fungy Boom">
+ <div class="gameImage">
+  <button class="gameArt" type="button" data-watch="boom" aria-label="Watch Fungy Boom"><img src="art/boom.webp" alt="Fungy Boom on Meta Horizon" loading="lazy" decoding="async"><span class="watchPill"><svg aria-hidden="true" class="solid"><use href="#watchIcon"/></svg>Watch reel</span></button>
+ </div>
+ <div class="fungyText">
+  <span class="label">04 &nbsp; / &nbsp; Meta Horizon Worlds</span>
+<div class="storyStack">Meta Horizon Worlds · TypeScript</div>
+  <h2>After the <em>game.</em></h2>
+  <p>In Fungy Boom, you plant spores to claim tiles and set off chain reactions. I worked on the game at InfiNutshell Studio, built the Discord server from scratch and set up the Linktree so players could find their way into the community.</p>
+  <div class="storyActions">
+   <button class="storyLink" data-story="boom">Fungy Boom <svg aria-hidden="true"><use href="#arr"/></svg></button>
+   <a class="brandLink" href="https://linktr.ee/fungyboom" target="_blank" rel="noopener noreferrer">Fungy Linktree ↗</a>
+  </div>
+ </div>
+</article>
+<article class="story chapter blooming odd" id="story-blooming" data-chapter="Blooming Conductor">
+<div class="storyCopy"><span class="label">05 &nbsp; / &nbsp; VR rhythm</span>
+<div class="storyStack">Unity · Android · Meta Quest</div>
+<h2>A garden <br><em>keeps time.</em></h2><p>A raised hand, a wave, a point. I mapped these gestures to beats in Blooming Conductor, built the Quest app in Unity and joined the playtests.</p><div class="prize"><a class="brandLink" href="https://www.meta.com/experiences/blooming-conductor/28179683564955723/" target="_blank" rel="noopener noreferrer">Early Access · Meta Quest Store ↗</a></div>
+<div class="storyActions"><button class="storyLink" data-story="blooming">Blooming Conductor <svg aria-hidden="true"><use href="#arr"/></svg></button><button type="button" data-watch="blooming">Watch trailer <svg aria-hidden="true" class="solid" viewBox="0 0 24 24"><path d="M6 3L21 12L6 21Z"/></svg></button></div></div>
+<button class="artwork" data-story="blooming" aria-label="Read about Blooming Conductor"><span class="print"><img src="art/blooming1.jpg" alt="A player’s hands conducting in the garden of Blooming Conductor" loading="lazy" decoding="async"></span></button></article>
+<article class="story chapter copilot even" id="story-copilot" data-chapter="AI Copilot Blind">
+<div class="storyCopy"><span class="label">06 &nbsp; / &nbsp; Accessible AI</span>
+<div class="storyStack">Python · Text-to-speech</div>
+<h2>How should <br>an image <em>sound?</em></h2><p>For a research project at Tsinghua University, I built a Python component that read image descriptions aloud. I tested pronunciation and the delay before the first word.</p>
+<div class="storyActions"><button class="storyLink" data-story="copilot">AI Copilot Blind <svg aria-hidden="true"><use href="#arr"/></svg></button></div></div>
+<figure class="voiceStudy"><figcaption class="label">AI Copilot Blind &nbsp; / &nbsp; Speech interface</figcaption>
+ <div><strong>Text</strong><span>Image description</span></div>
+ <div><strong>Voice</strong><span>Speech synthesis</span></div>
+ <div><strong>Audio</strong><span>Spoken output</span></div></figure></article>
+<article class="story chapter coralcoro odd" id="story-coralcoro" data-chapter="CoralCoro Quest">
+<div class="storyCopy"><span class="label">07 &nbsp; / &nbsp; Quest 3 interaction</span>
+<div class="storyStack">Unity · Meta Quest 3 · Hand tracking</div>
+<h2>CoralCoro <br><em>on Quest 3.</em></h2><p>I built two ways to play the same underwater rhythm game in Unity. Players can use hand tracking or controllers. I also designed the tutorial, stamina system and rewards.</p><div class="prize"><b>Tsinghua University</b> &nbsp; XR game design and development</div>
+<div class="storyActions"><button class="storyLink" data-story="coralcoro">CoralCoro Quest <svg aria-hidden="true"><use href="#arr"/></svg></button><button type="button" data-watch="coralcoro">Watch demo <svg aria-hidden="true" class="solid" viewBox="0 0 24 24"><path d="M6 3L21 12L6 21Z"/></svg></button></div></div>
+<button class="artwork" data-story="coralcoro" aria-label="Read about CoralCoro Quest"><span class="print"><img src="art/coralcoro1.jpg" alt="An underwater reef in the CoralCoro Quest gameplay demo" loading="lazy" decoding="async"></span></button></article>
+<article class="story chapter varan even" id="story-varan" data-chapter="Varan’s Seals">
+<div class="storyCopy"><span class="label">08 &nbsp; / &nbsp; 3D puzzle design</span>
+<div class="storyStack">3D asset integration · Puzzle design · Playtesting</div>
+<h2>Reading the symbols in <em>Varan’s Seals.</em></h2><p>The puzzle turns on a ring of symbols. I adapted existing 3D models for the game, integrated them into the game engine and helped refine the puzzles in playtests.</p><div class="prize"><b>Best Concept</b> &nbsp; UBC Game Development · 2023</div>
+<div class="storyActions"><button class="storyLink" data-story="varan">Varan’s Seals <svg aria-hidden="true"><use href="#arr"/></svg></button><button type="button" data-watch="varan">Watch demo <svg aria-hidden="true" class="solid" viewBox="0 0 24 24"><path d="M6 3L21 12L6 21Z"/></svg></button></div></div>
+<button class="artwork" data-story="varan" aria-label="Read about Varan’s Seals"><span class="print"><img src="art/varan1.jpg" alt="The circular puzzle and symbols from the Varan’s Seals showcase" loading="lazy" decoding="async"></span></button></article>
+<article class="chapter finale" id="story-portal" data-chapter="Portal of Time">
+ <div class="cinematic">
+  <div class="filmVisual"><button class="stillPlay" data-watch="portal" aria-label="Watch Portal of Time"><img src="art/meadowverse-title.png" alt="AI: Meadowverse title between orange and blue flames" loading="lazy" decoding="async"><span class="watchPill"><svg class="solid" aria-hidden="true"><use href="#watchIcon"/></svg> Watch film</span></button></div>
+  <div class="filmNotes">
+   <div class="filmHead"><span class="label">09 &nbsp; / &nbsp; A Meadowverse short film</span>
+<div class="storyStack">Screenwriting · Co-direction · Editing · Voice-over</div>
+   <h2>Portal <em>of Time</em></h2></div>
+   <div><p>In <em>Portal of Time</em>, a character meets an AI companion in a virtual world. I wanted to explore how that relationship might change the way they see themselves.</p>
+   <p>I led the scriptwriting, co-directed the shoot and acted in the film. I also edited it and recorded the voice-over.</p></div>
+   <button class="routeCase" data-story="portal">Film credits <svg aria-hidden="true"><use href="#arr"/></svg></button>
+  </div>
+ </div>
+</article>
 </section>
 <section id="screen" aria-labelledby="screenTitle">
   <div class="screenHead">
@@ -204,30 +381,30 @@
 </article>
 <article class="poster p-blooming" data-set="play" data-film="blooming" data-caption="Hand-tracked rhythm game">
   <button class="previewFilm" type="button" aria-label="Preview Blooming Conductor" aria-controls="watchStage">
-    <span class="scenes"><img src="art/blooming1.jpg" alt="Blooming Conductor VR garden" loading="lazy" decoding="async"></span>
+    <span class="scenes"><img src="art/blooming1-small.webp" alt="Blooming Conductor VR garden" loading="lazy" decoding="async"></span>
     <span class="trackText"><strong>Blooming Conductor</strong><small></small></span>
   </button>
   <button class="pick" type="button" aria-haspopup="dialog" aria-label="Watch Blooming Conductor"><svg class="solid" aria-hidden="true"><use href="#watchIcon"/></svg></button>
-  <div class="sources"><h3>Blooming Conductor</h3><a class="entry" href="https://www.youtube.com/watch?v=0GqSxWCrGiQ" data-origin="YouTube" target="_blank" rel="noopener noreferrer"><span class="still"><img src="art/blooming1.jpg" alt="Blooming Conductor VR garden" loading="lazy" decoding="async"></span><span>Official trailer<small>YouTube</small></span><svg aria-hidden="true"><use href="#ext"/></svg></a>
+  <div class="sources"><h3>Blooming Conductor</h3><a class="entry" href="https://www.youtube.com/watch?v=0GqSxWCrGiQ" data-origin="YouTube" target="_blank" rel="noopener noreferrer"><span class="still"><img src="art/blooming1-small.webp" alt="Blooming Conductor VR garden" loading="lazy" decoding="async"></span><span>Official trailer<small>YouTube</small></span><svg aria-hidden="true"><use href="#ext"/></svg></a>
 </div>
 </article>
 <article class="poster p-meadowdream" data-set="film" data-film="meadowdream" data-caption="AI dream journal">
   <button class="previewFilm" type="button" aria-label="Preview Meadow Dream" aria-controls="watchStage">
-    <span class="scenes"><img src="art/meadow.jpg" alt="Meadow Dream mobile app" loading="lazy" decoding="async"></span>
+    <span class="scenes"><img src="art/meadow-small.webp" alt="Meadow Dream mobile app" loading="lazy" decoding="async"></span>
     <span class="trackText"><strong>Meadow Dream</strong><small></small></span>
   </button>
   <button class="pick" type="button" aria-haspopup="dialog" aria-label="Watch Meadow Dream"><svg class="solid" aria-hidden="true"><use href="#watchIcon"/></svg></button>
-  <div class="sources"><h3>Meadow Dream</h3><a class="entry" href="https://www.youtube.com/watch?v=Twsl4xqPNtc" data-origin="YouTube" target="_blank" rel="noopener noreferrer"><span class="still"><img src="art/meadow.jpg" alt="Meadow Dream mobile app" loading="lazy" decoding="async"></span><span>Project submission<small>YouTube</small></span><svg aria-hidden="true"><use href="#ext"/></svg></a>
+  <div class="sources"><h3>Meadow Dream</h3><a class="entry" href="https://www.youtube.com/watch?v=Twsl4xqPNtc" data-origin="YouTube" target="_blank" rel="noopener noreferrer"><span class="still"><img src="art/meadow-small.webp" alt="Meadow Dream mobile app" loading="lazy" decoding="async"></span><span>Project submission<small>YouTube</small></span><svg aria-hidden="true"><use href="#ext"/></svg></a>
 <a class="entry" href="https://www.youtube.com/watch?v=gj1kJh5k6Vw" data-origin="YouTube" target="_blank" rel="noopener noreferrer"><span class="still"><img src="art/awards.jpg" alt="Meadow Dream second-place announcement" loading="lazy" decoding="async"></span><span>Hackathon award<small>YouTube</small></span><svg aria-hidden="true"><use href="#ext"/></svg></a>
 </div>
 </article>
 <article class="poster p-pouring" data-set="robot" data-film="pouring" data-caption="Gazebo simulation">
   <button class="previewFilm" type="button" aria-label="Preview UR7e pouring" aria-controls="watchStage">
-    <span class="scenes"><img src="art/pour02.jpg" alt="UR7e simulated pour into a mug" loading="lazy" decoding="async"></span>
+    <span class="scenes"><img src="art/pour02-small.webp" alt="UR7e simulated pour into a mug" loading="lazy" decoding="async"></span>
     <span class="trackText"><strong>UR7e pouring</strong><small></small></span>
   </button>
   <button class="pick" type="button" aria-haspopup="dialog" aria-label="Watch UR7e pouring"><svg class="solid" aria-hidden="true"><use href="#watchIcon"/></svg></button>
-  <div class="sources"><h3>UR7e pouring</h3><a class="entry" data-filename="02_Mug_Basic.mp4" href="films/02_Mug_Basic.mp4" data-origin="MP4" target="_blank" rel="noopener noreferrer"><span class="still"><img src="art/pour02.jpg" alt="UR7e simulated pour into a mug" loading="lazy" decoding="async"></span><span>Mug · basic<small>MP4</small></span><svg aria-hidden="true" class="solid" viewBox="0 0 24 24"><path d="M6 3L21 12L6 21Z"/></svg></a>
+  <div class="sources"><h3>UR7e pouring</h3><a class="entry" data-filename="02_Mug_Basic.mp4" href="films/02_Mug_Basic.mp4" data-origin="MP4" target="_blank" rel="noopener noreferrer"><span class="still"><img src="art/pour02-small.webp" alt="UR7e simulated pour into a mug" loading="lazy" decoding="async"></span><span>Mug · basic<small>MP4</small></span><svg aria-hidden="true" class="solid" viewBox="0 0 24 24"><path d="M6 3L21 12L6 21Z"/></svg></a>
 <a class="entry" data-filename="01_Regular_Basic.mp4" href="films/01_Regular_Basic.mp4" data-origin="MP4" target="_blank" rel="noopener noreferrer"><span class="still"><img src="art/pour01.jpg" alt="UR7e simulated pour into a regular cup" loading="lazy" decoding="async"></span><span>Regular cup · basic<small>MP4</small></span><svg aria-hidden="true" class="solid" viewBox="0 0 24 24"><path d="M6 3L21 12L6 21Z"/></svg></a>
 <a class="entry" data-filename="03_Regular_Viscous.mp4" href="films/03_Regular_Viscous.mp4" data-origin="MP4" target="_blank" rel="noopener noreferrer"><span class="still"><img src="art/pour03.jpg" alt="UR7e simulated pour into a regular cup with viscous liquid" loading="lazy" decoding="async"></span><span>Regular cup · viscous<small>MP4</small></span><svg aria-hidden="true" class="solid" viewBox="0 0 24 24"><path d="M6 3L21 12L6 21Z"/></svg></a>
 <a class="entry" data-filename="04_Mug_Viscous.mp4" href="films/04_Mug_Viscous.mp4" data-origin="MP4" target="_blank" rel="noopener noreferrer"><span class="still"><img src="art/pour04.jpg" alt="UR7e simulated pour into a mug with viscous liquid" loading="lazy" decoding="async"></span><span>Mug · viscous<small>MP4</small></span><svg aria-hidden="true" class="solid" viewBox="0 0 24 24"><path d="M6 3L21 12L6 21Z"/></svg></a>
@@ -301,151 +478,22 @@
 </article></div>
   </div>
 </section>
-<section id="stories" aria-label="Project stories">
-<div class="passage chapter" id="story-pouring" data-chapter="UR7e pouring">
-<div class="passageText">
-<div class="label">01 &nbsp; / &nbsp; Motion planning</div>
-<div class="storyStack">ROS 2 · C++17 · MoveIt 2 · Gazebo Classic</div>
-<h2>Keep the spout <em>still.</em></h2>
-<p>My UR7e planner moves the gripper as the bottle tilts. That keeps the opening over the cup, even as the bottle turns.</p>
-<p class="hint">Switch between Grip and Spout at the same tilt. The dot shows where a vertical line from the opening meets the rim plane.</p>
-<p class="noteSmall">Side view · regular cup · ideal geometry, no fluid dynamics</p>
-<div class="storyActions"><button class="storyLink" data-story="pouring">See the trial data <svg aria-hidden="true"><use href="#arr"/></svg></button><button data-watch="pouring" type="button">5 recordings <svg aria-hidden="true" class="solid" viewBox="0 0 24 24"><path d="M6 3L21 12L6 21Z"/></svg></button></div>
-</div>
-<figure class="pivot">
- <div class="diagramHead">
-  <span class="label">Pivot</span>
-  <div class="switch" role="group" aria-label="Choose rotation point">
-   <button type="button" data-pivot="grip" aria-pressed="false">Grip</button>
-   <button type="button" data-pivot="spout" aria-pressed="true">Spout</button>
-  </div>
- </div>
- <svg class="schema" viewBox="0 0 410 322" role="img" aria-labelledby="description">
-  <title id="description">A fixed spout keeps the opening above the ideal cup centre.</title>
-  <defs>
-   <pattern id="mesh" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".86" fill="#7f899b" opacity=".5" stroke="none"/></pattern>
-   <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#53647c"/><stop offset=".3" stop-color="#354358"/><stop offset="1" stop-color="#22252d"/></linearGradient>
-  </defs>
-  <path d="M0 0H410V322H0Z" stroke="none" fill="url(#mesh)"/>
-  <g stroke-width="1" stroke="#98999b">
-   <path d="M214 16V298" stroke-dasharray="4 5"/>
-   <path d="M125 298H303"/>
-   <path d="M187.333 231.333L187.733 239.667L188.6 248L189.733 256.333L191.133 264.667L192.933 273L195.067 281.333L197.6 289.667L201.067 298H226.933L230.4 289.667L232.933 281.333L235.067 273L236.867 264.667L238.267 256.333L239.4 248L240.267 239.667L240.667 231.333" fill="#ffffff0b" stroke="#e5e5e9" stroke-width="2"/>
-   <path d="M187.333 231.333H240.667" stroke-width="1" stroke-dasharray="4 3"/>
-   <path d="M241 231.333H279M241 298H279M274 231.333V298" stroke="#7d8795"/>
-   <text x="284" y="268">100 mm</text>
-   <path d="M183 231.333H32M36 231.333V74.667M32 74.667H51" stroke="#7d8795"/>
-   <text id="clearance" transform="translate(26 153) rotate(-90)" text-anchor="middle">235 mm</text>
-   <path id="track" d="M214 154.667A80 80 0 0 1 157.43 131.235" stroke="var(--accent)" stroke-dasharray="3 4"/>
-  </g>
-  <g id="bottle" transform="translate(214 74.667) rotate(45)" stroke="#eee" stroke-linejoin="round">
-   <path d="M-5.8 0L-12.333 18.333L-18.467 36.667L-21.4 55V73.333L-23.333 91.667V128.333L-22.333 146.667H22.333L23.333 128.333V91.667L21.4 73.333V55L18.467 36.667L12.333 18.333L5.8 0Z" fill="url(#metal)"/>
-   <path d="M-23.333 119H23.333M-23.333 123H23.333" stroke="var(--accent)" stroke-width="1.4"/>
-   <path d="M-7 0H7" stroke-width="3" stroke-linecap="round"/>
-   <circle cx="0" cy="80" r="9" stroke="#acb4bf" fill="#121416"/>
-   <circle cx="0" cy="80" r="3" stroke="#acb4bf"/>
-  </g>
-  <path id="projection" d="M214 74.667V231.333" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4"/>
-  <circle id="landing" cx="214" cy="231.333" r="4" stroke="none" fill="var(--accent)"/>
-  <g id="pin" transform="translate(214 74.667)" stroke="var(--accent)">
-    <circle r="13" stroke-width="1.4"/>
-    <circle r="5" fill="var(--accent)" stroke="#181b1f" stroke-width="1"/>
-  </g>
-  <text id="pinName" x="233" y="62">PIVOT</text>
- </svg>
- <div class="slide">
-  <label for="tilt">Tilt</label><input id="tilt" type="range" min="0" max="57.3" value="45" step="0.1"><output for="tilt" id="angle">45°</output>
- </div>
- <figcaption id="explain">0 mm from centre · inside the 40 mm rim radius</figcaption>
-</figure>
-
-<div class="plot">
-<div class="label">Simulated pours · 150 mL</div>
-<div class="reading">60<span>/60</span></div>
-<div class="dots" aria-hidden="true"></div>
-<div class="plotFooter"><span>Main trials passed</span><span>20/20 supplementary trials passed</span></div>
-</div>
-</div>
-<div class="story dream chapter" id="story-meadowdream" data-chapter="Meadow Dream">
-<div class="storyCopy"><span class="label">02 &nbsp; / &nbsp; Mobile &amp; AI</span>
-<div class="storyStack">SwiftUI · Firebase · Novita AI</div>
-<h2>Before the <br>dream <em>fades.</em></h2>
-<p>The first thing you can do in Meadow Dream is speak. We put the recorder ahead of the AI so you can get a dream down before you forget it. You decide later whether to ask for a reading.</p>
-<div class="prize"><b>2nd place</b> &nbsp; Best Use of Novita AI · Zero Limits Hackathon</div>
-<div class="storyActions"><button class="storyLink" data-story="meadowdream">Meadow Dream <svg><use href="#arr"/></svg></button>
-<a href="https://www.youtube.com/watch?v=Twsl4xqPNtc" target="_blank" rel="noopener">Watch demo ↗</a></div></div>
-<button class="artwork" data-story="meadowdream" aria-label="Read about Meadow Dream"><span class="print"><img src="art/meadow.jpg" alt="Meadow Dream iOS app on the team's night-sky submission cover" loading="lazy" decoding="async"></span></button>
-</div>
-<div class="story puzzle chapter" id="story-sudoku" data-chapter="Fungy Sudoku">
-<div class="storyCopy"><span class="label">03 &nbsp; / &nbsp; Multiplayer games</span>
-<div class="storyStack">Meta Horizon Worlds · Focused Interaction</div>
-<h2>Who gets the <br><em>last move?</em></h2>
-<p>In Fungy Sudoku, the person who places the last mushroom in a row takes the bonus. Faye and I turned a solitary puzzle into a contest of timing on a shared board.</p>
-<div class="prize"><b>Winner</b> &nbsp; Meta Horizon · Best use of Focused Interaction</div>
-<div class="storyActions"><button class="storyLink" data-story="sudoku">Fungy Sudoku <svg><use href="#arr"/></svg></button>
-<button type="button" data-watch="sudoku" aria-label="Watch the Fungy Sudoku demo and community reel">Watch demo <svg class="solid" aria-hidden="true"><use href="#watchIcon"/></svg></button></div></div>
-<button class="artwork" data-story="sudoku" aria-label="Read about Fungy Sudoku"><span class="print"><img src="art/sudoku.jpg" alt="Multiplayer board from the Fungy Sudoku team demo" loading="lazy" decoding="async"></span></button>
-</div>
-<article class="chapter fungyStudio" id="story-boom" data-chapter="Fungy Boom">
- <div class="gameImage">
-  <button class="gameArt" type="button" data-watch="boom" aria-label="Watch Fungy Boom"><img src="art/boom.webp" alt="Fungy Boom on Meta Horizon" loading="lazy" decoding="async"><span class="watchPill"><svg aria-hidden="true" class="solid"><use href="#watchIcon"/></svg>Watch reel</span></button>
- </div>
- <div class="fungyText">
-  <span class="label">04 &nbsp; / &nbsp; Meta Horizon Worlds</span>
-<div class="storyStack">Meta Horizon Worlds · TypeScript</div>
-  <h2>After the <em>game.</em></h2>
-  <p>In Fungy Boom, you plant spores to claim tiles and set off chain reactions. I worked on the game at InfiNutshell Studio, built the Discord server from scratch and set up the Linktree so players could find their way into the community.</p>
-  <div class="storyActions">
-   <button class="storyLink" data-story="boom">Fungy Boom <svg aria-hidden="true"><use href="#arr"/></svg></button>
-   <a class="brandLink" href="https://linktr.ee/fungyboom" target="_blank" rel="noopener noreferrer">Fungy Linktree ↗</a>
-  </div>
- </div>
-</article>
-<article class="story chapter blooming odd" id="story-blooming" data-chapter="Blooming Conductor">
-<div class="storyCopy"><span class="label">05 &nbsp; / &nbsp; VR rhythm</span>
-<div class="storyStack">Unity · Android · Meta Quest</div>
-<h2>A garden <br><em>keeps time.</em></h2><p>A raised hand, a wave, a point. I mapped these gestures to beats in Blooming Conductor, built the Quest app in Unity and joined the playtests.</p><div class="prize"><a class="brandLink" href="https://www.meta.com/experiences/blooming-conductor/28179683564955723/" target="_blank" rel="noopener noreferrer">Early Access · Meta Quest Store ↗</a></div>
-<div class="storyActions"><button class="storyLink" data-story="blooming">Blooming Conductor <svg aria-hidden="true"><use href="#arr"/></svg></button><button type="button" data-watch="blooming">Watch trailer <svg aria-hidden="true" class="solid" viewBox="0 0 24 24"><path d="M6 3L21 12L6 21Z"/></svg></button></div></div>
-<button class="artwork" data-story="blooming" aria-label="Read about Blooming Conductor"><span class="print"><img src="art/blooming1.jpg" alt="A player’s hands conducting in the garden of Blooming Conductor" loading="lazy" decoding="async"></span></button></article>
-<article class="story chapter copilot even" id="story-copilot" data-chapter="AI Copilot Blind">
-<div class="storyCopy"><span class="label">06 &nbsp; / &nbsp; Accessible AI</span>
-<!-- TODO: add metrics/stack --><div class="storyStack">Python · Text-to-speech</div>
-<h2>How should <br>an image <em>sound?</em></h2><p>I built a text-to-speech component that reads image descriptions aloud. I tested pronunciation and how quickly the first word plays.</p>
-<div class="storyActions"><button class="storyLink" data-story="copilot">AI Copilot Blind <svg aria-hidden="true"><use href="#arr"/></svg></button></div></div>
-<figure class="voiceStudy"><figcaption class="label">AI Copilot Blind &nbsp; / &nbsp; Speech interface</figcaption>
- <div><strong>Text</strong><span>Image description</span></div>
- <div><strong>Voice</strong><span>Speech synthesis</span></div>
- <div><strong>Audio</strong><span>Spoken output</span></div></figure></article>
-<article class="story chapter coralcoro odd" id="story-coralcoro" data-chapter="CoralCoro Quest">
-<div class="storyCopy"><span class="label">07 &nbsp; / &nbsp; Quest 3 interaction</span>
-<div class="storyStack">Unity · Meta Quest 3 · Hand tracking</div>
-<h2>CoralCoro <br><em>on Quest 3.</em></h2><p>I built two ways to play the same underwater rhythm game in Unity. Players can use hand tracking or controllers. I also designed the tutorial, stamina system and rewards.</p><div class="prize"><b>Tsinghua University</b> &nbsp; XR game design and development</div>
-<div class="storyActions"><button class="storyLink" data-story="coralcoro">CoralCoro Quest <svg aria-hidden="true"><use href="#arr"/></svg></button><button type="button" data-watch="coralcoro">Watch demo <svg aria-hidden="true" class="solid" viewBox="0 0 24 24"><path d="M6 3L21 12L6 21Z"/></svg></button></div></div>
-<button class="artwork" data-story="coralcoro" aria-label="Read about CoralCoro Quest"><span class="print"><img src="art/coralcoro1.jpg" alt="An underwater reef in the CoralCoro Quest gameplay demo" loading="lazy" decoding="async"></span></button></article>
-<article class="story chapter varan even" id="story-varan" data-chapter="Varan’s Seals">
-<div class="storyCopy"><span class="label">08 &nbsp; / &nbsp; 3D puzzle design</span>
-<!-- TODO: add metrics/stack --><div class="storyStack">3D asset integration · Puzzle design · Playtesting</div>
-<h2>Reading the symbols in <em>Varan’s Seals.</em></h2><p>The puzzle turns on a ring of symbols. I adapted existing 3D models for the game, integrated them into the game engine and helped refine the puzzles in playtests.</p><div class="prize"><b>Best Concept</b> &nbsp; UBC Game Development · 2023</div>
-<div class="storyActions"><button class="storyLink" data-story="varan">Varan’s Seals <svg aria-hidden="true"><use href="#arr"/></svg></button><button type="button" data-watch="varan">Watch demo <svg aria-hidden="true" class="solid" viewBox="0 0 24 24"><path d="M6 3L21 12L6 21Z"/></svg></button></div></div>
-<button class="artwork" data-story="varan" aria-label="Read about Varan’s Seals"><span class="print"><img src="art/varan1.jpg" alt="The circular puzzle and symbols from the Varan’s Seals showcase" loading="lazy" decoding="async"></span></button></article>
-<article class="chapter finale" id="story-portal" data-chapter="Portal of Time">
- <div class="cinematic">
-  <div class="filmVisual"><button class="stillPlay" data-watch="portal" aria-label="Watch Portal of Time"><img src="art/meadowverse-title.png" alt="AI: Meadowverse title between orange and blue flames" loading="lazy" decoding="async"><span class="watchPill"><svg class="solid" aria-hidden="true"><use href="#watchIcon"/></svg> Watch film</span></button></div>
-  <div class="filmNotes">
-   <div class="filmHead"><span class="label">09 &nbsp; / &nbsp; A Meadowverse short film</span>
-<!-- TODO: add metrics/stack --><div class="storyStack">Screenwriting · Co-direction · Editing · Voice-over</div>
-   <h2>Portal <em>of Time</em></h2></div>
-   <div><p>In <em>Portal of Time</em>, a character meets an AI companion in a virtual world. I wanted to explore how that relationship might change the way they see themselves.</p>
-   <p>I led the scriptwriting, co-directed the shoot and acted in the film. I also edited it and recorded the voice-over.</p></div>
-   <button class="routeCase" data-story="portal">Film credits <svg aria-hidden="true"><use href="#arr"/></svg></button>
-  </div>
- </div>
-</article>
+<!-- start awards -->
+<section id="honors" aria-labelledby="honors-title"><div class="awardHead"><h2 id="honors-title">Awards &amp; <em>recognition.</em></h2></div><div class="awardList"><ul><li class="honor" id="motrixarena"><time class="jobDates" datetime="2026-06-22">Jun 2026</time><div><h3>Award of Excellence</h3><p>MotrixArena S2 3v3 RL Robot Soccer Challenge</p><p class="awardNote">I represented a company team in this challenge. I independently designed and implemented the reinforcement learning algorithms for our robots.</p><a class="study" href="#case-soccer">RL Robot Soccer Challenge <span aria-hidden="true">↗</span></a></div></li><li class="honor"><time class="jobDates" datetime="2025-12">Dec 2025</time><div><h3>Best Use of Focused Interaction</h3><p>Meta Horizon · Mobile Genre Showdown Reloaded · US$50,000 category prize</p><p class="awardNote">Faye Fei and I won this category for Fungy Sudoku.</p><a class="study" href="#case-sudoku">Fungy Sudoku <span aria-hidden="true">↗</span></a><a class="study" href="https://developers.meta.com/vr/blog/mobile-genre-showdown-reloaded-meet-the-competition-winners/">Official award ↗</a></div></li><li class="honor" id="inclusive"><span class="jobDates">Dec 2025</span><div><h3>Most Inclusive Design Award</h3><p>University of British Columbia · Course project related to human–robot interaction</p></div></li><li class="honor"><span class="jobDates">Jul 2025</span><div><h3>2nd place · Best Use of Novita AI</h3><p>Zero Limits Hackathon · lablab.ai</p><a class="study" href="#case-meadowdream">Meadow Dream <span aria-hidden="true">↗</span></a></div></li></ul><details id="otherHonors"><summary>Additional honors (9)<span class="disclose"><svg aria-hidden="true"><use href="#down"/></svg></span></summary><ul><li class="honor"><span class="jobDates">Jul 2024</span><div><h3>Student Entrepreneurship Fund recipient</h3><p>Tsinghua University</p></div></li><li class="honor"><span class="jobDates">Jun 2024</span><div><h3>Gold Award</h3><p>Beijing University Student Entrepreneurship Competition</p></div></li><li class="honor"><span class="jobDates">May 2024</span><div><h3>First Prize</h3><p>Tsinghua University Entrepreneurship Course</p></div></li><li class="honor"><span class="jobDates">Apr 2023</span><div><h3>Best Concept</h3><p>UBC Game Development · End Year Showcase</p><a class="study" href="#case-varan">Varan’s Seals <span aria-hidden="true">↗</span></a></div></li><li class="honor"><time class="jobDates" datetime="2024-12">Dec 2024</time><div><h3>Dean’s List</h3><p>University of Washington, Seattle</p></div></li><li class="honor"><span class="jobDates">Sep 2024</span><div><h3>Go Global Award · University of Washington exchange</h3><p>Issued by the University of British Columbia</p></div></li><li class="honor"><span class="jobDates">Jan 2024</span><div><h3>Go Global Award · Tsinghua University exchange</h3><p>Issued by the University of British Columbia</p></div></li><li class="honor"><span class="jobDates">Jun 2024</span><div><h3>Excellence Prize · Korean calligraphy</h3><p>First Korean Calligraphy Competition · Language Center, Tsinghua University</p></div></li><li class="honor"><span class="jobDates">Jun 2023</span><div><h3>Summer Abroad Award · UC Berkeley</h3><p>Issued by the University of British Columbia</p></div></li></ul></details><details id="cert-title"><summary>Certificates &amp; training (3)<span class="disclose"><svg aria-hidden="true"><use href="#down"/></svg></span></summary><ul><li class="honor"><time class="jobDates" datetime="2025-09">Sep 2025</time><div><h3>TCPS 2 · Research ethics</h3><p>Government of Canada</p><p class="awardNote">Ethical Conduct for Research Involving Humans</p></div></li><li class="honor"><time class="jobDates" datetime="2026-12">Dec 2026</time><div><h3>WHMIS · General audience</h3><p>University of British Columbia</p><p class="awardNote">Workplace Hazardous Materials Information System</p></div></li><li class="honor"><time class="jobDates" datetime="2025-09">Sep 2025</time><div><h3>Privacy and Information Security Training</h3><p>Allegis Group</p></div></li></ul></details></div></section>
+<!-- end awards -->
+<!-- start bio -->
+<section id="about" class="folio"><div class="split"><h2>About <em>me.</em></h2><div><p>My background spans engineering, research, design, and entrepreneurship. I work with robotics, AI, and immersive technology to develop intelligent systems and meaningful human experiences. Across disciplines, my ambition remains the same: building technology for better living.</p><a class="study" href="#experience">View experience ↓</a></div></div><h3 id="expertise">Areas of expertise.</h3><dl class="expertiseGrid"><div><dt>Robotics &amp; Embodied AI</dt><dd>Simulation, motion planning, <span class="term">reinforcement learning</span>, <span class="term">vision-guided</span> manipulation</dd></div><div><dt>AI &amp; Intelligent Systems</dt><dd>Multimodal AI, applied ML, <span class="term">full-stack</span> software engineering</dd></div><div><dt>XR &amp; Interactive Systems</dt><dd>Spatial computing, game development, <span class="term">real-time</span> 3D experiences</dd></div><div><dt>Human-Centered Research</dt><dd>HCI, HRI, accessibility, user studies &amp; prototyping</dd></div><div><dt>Product &amp; Web Engineering</dt><dd>UI/UX architecture, responsive <span class="term">web apps</span>, <span class="term">end-to-end</span> product design</dd></div><div><dt>Data &amp; Venture Strategy</dt><dd>Data analysis, product strategy, technical entrepreneurship</dd></div></dl></section>
+<!-- end bio -->
+<section id="experience" aria-labelledby="exp-title">
+<div class="expMenu"><h2 id="exp-title">Experience</h2>
+<div class="disciplines" role="group" aria-label="Explore experience by field"></div>
+</div><div id="history">
+<!-- static history --><noscript><section class="roleGroup"><h3>Research &amp; robotics</h3><div class="job" id="role-0"><span class="jobDates">Dec 2026 – Present</span><h4>Robotics Research Assistant</h4><p class="org">PRIME Robotics Lab · UBC Mechanical Engineering</p><dl class="facts"><dt>Experience Type</dt><dd>Academic Research</dd><dt>Research Supervisor</dt><dd><a href="https://mech.ubc.ca/chao-liu/">Prof. Chao Liu ↗</a></dd></dl><p class="duties">I work on robot simulation in Gazebo and MuJoCo.</p><div class="relatedWork"><a class="related" href="https://primerobots.org/project/">PRIME Robotics Lab ↗</a></div></div><div class="job" id="role-1"><span class="jobDates">Oct 2026 – Present</span><h4>Robotics Software Engineer</h4><p class="org">Tsinghua University · Student Robotics Club</p><dl class="facts"><dt>Experience Type</dt><dd>Student Club · Engineering &amp; Competition</dd></dl><p class="duties">I develop Gazebo and MuJoCo simulation workflows for humanoid strategy and robotic arm development in student robotics competitions.</p></div><div class="job" id="role-2"><span class="jobDates">Jan 2026 – Present</span><h4>Human–Robot Interaction Research Assistant</h4><p class="org">SPIN Lab · University of British Columbia</p><dl class="facts"><dt>Experience Type</dt><dd>Academic Research</dd><dt>Research Supervisor</dt><dd><a href="https://www.cs.ubc.ca/~maclean/">Prof. Karon MacLean ↗</a></dd></dl><p class="duties">I design games with physical swarm robots, adapt their appearance to their roles and study how players interpret movement and touch.</p><div class="relatedWork"><a class="related" href="https://www.cs.ubc.ca/labs/spin/">SPIN Lab ↗</a><a class="study" href="#case-spin">Swarm Robots at Play <span aria-hidden="true">↗</span></a></div></div><div class="job" id="role-3"><span class="jobDates">Jan – Jul 2024</span><h4>AI Developer</h4><p class="org">Tsinghua University</p><dl class="facts"><dt>Experience Type</dt><dd>Academic Research Project</dd><dt>Research Supervisor</dt><dd><a href="https://www.icenter.tsinghua.edu.cn/szgk/gcsysjsdw.htm">Zhen Chen · Staff directory ↗</a></dd></dl><p class="duties">For AI Copilot Blind, I developed and tested speech output for an accessible workplace assistant.</p><div class="relatedWork"><a class="study" href="#case-copilot">AI Copilot Blind <span aria-hidden="true">↗</span></a></div></div></section><section class="roleGroup"><h3>Games, XR &amp; film</h3><p class="selectedRoles">Selected experience</p><div class="job" id="role-4"><span class="jobDates">Jun 2025 – Present</span><h4>Meta Horizon World Creator Partner</h4><p class="org">Meta Horizon</p><dl class="facts"><dt>Experience Type</dt><dd>Game Development &amp; Community</dd></dl><p class="duties">I worked on Fungy Boom and Fungy Sudoku, including mobile interaction and user testing for Sudoku. Our team won Best Use of Focused Interaction. I built both Discord servers and a shared Linktree.</p><div class="relatedWork"><a class="study" href="#case-sudoku">Fungy Sudoku <span aria-hidden="true">↗</span></a><a class="study" href="#case-boom">Fungy Boom <span aria-hidden="true">↗</span></a></div></div><div class="job" id="role-7"><span class="jobDates">Oct 2024 – Feb 2025</span><h4>XR Game Designer &amp; Developer</h4><p class="org">Tsinghua University · Remote</p><dl class="facts"><dt>Experience Type</dt><dd>XR Development</dd></dl><p class="duties">For CoralCoro Quest, I built the Unity interface for Meta Quest 3 hand tracking and controllers. I designed the stamina, reward and progression systems and planned the animations.</p><div class="relatedWork"><a class="study" href="#case-coralcoro">CoralCoro Quest <span aria-hidden="true">↗</span></a></div></div><div class="job" id="role-8"><span class="jobDates">Oct 2022 – May 2023</span><h4>Art &amp; 3D Game Developer</h4><p class="org">UBC Game Development · Vancouver</p><dl class="facts"><dt>Experience Type</dt><dd>Student Game Development</dd></dl><p class="duties">I adapted and integrated 3D assets for Varan’s Seals and helped design and playtest puzzles. Our team won Best Concept.</p><div class="relatedWork"><a class="study" href="#case-varan">Varan’s Seals <span aria-hidden="true">↗</span></a></div></div><details><summary>Other experience (2)</summary><div class="job" id="role-5"><span class="jobDates">Sep – Oct 2025</span><h4>Play Tester</h4><p class="org">Electronic Arts · Vancouver</p><dl class="facts"><dt>Experience Type</dt><dd>Playtesting</dd></dl><p class="duties">I playtested games and shared feedback on usability.</p></div><div class="job" id="role-6"><span class="jobDates">Jan – Apr 2025</span><h4>Creative Lead &amp; Storyteller</h4><p class="org">MeadowHub Studio</p><dl class="facts"><dt>Experience Type</dt><dd>Film Production</dd></dl><p class="duties">I led the writing for Portal of Time, co-directed the shoot and acted in the film. I also edited it and recorded the narration.</p><div class="relatedWork"><a class="study" href="#case-portal">Portal of Time <span aria-hidden="true">↗</span></a></div><div class="peerRoles"><span>Other roles at MeadowHub Studio</span><a href="#role-12">AI Agent Team Builder &amp; Project Manager ↗</a><a href="#role-14">Founder, CEO &amp; AI Developer ↗</a></div></div></details></section><section class="roleGroup"><h3>Web &amp; product</h3><p class="selectedRoles">Selected experience</p><div class="job" id="role-10"><span class="jobDates">Nov 2025 – Feb 2026</span><h4>AI &amp; XR Developer · Digital Marketing &amp; Operations</h4><p class="org">InfiNutshell Studio · Internship · Singapore</p><dl class="facts"><dt>Experience Type</dt><dd>Product &amp; Community</dd></dl><p class="duties">I built the studio website and prepared Android APKs in Unity for Blooming Conductor. I designed beatmaps, took part in XR user testing and managed social content and engagement reporting.</p><div class="relatedWork"><a class="study" href="#case-infinutshell">InfiNutshell Studio <span aria-hidden="true">↗</span></a><a class="study" href="#case-blooming">Blooming Conductor <span aria-hidden="true">↗</span></a><a class="study" href="#case-boom">Fungy Boom <span aria-hidden="true">↗</span></a></div></div><div class="job" id="role-11"><span class="jobDates">Jul – Sep 2025</span><h4>AI &amp; Inclusive Strategy Intern</h4><p class="org">mentAImage · Internship · Montreal, QC</p><dl class="facts"><dt>Experience Type</dt><dd>Product &amp; Accessibility</dd></dl><p class="duties">I developed the website, improved accessibility, usability and SEO, and coordinated user testing.</p><div class="relatedWork"><a class="study" href="#case-mentaimage">mentAImage <span aria-hidden="true">↗</span></a></div></div><div class="job" id="role-14"><span class="jobDates">Feb – Jun 2025</span><h4>Founder, CEO &amp; AI Developer</h4><p class="org">MeadowHub Studio</p><dl class="facts"><dt>Experience Type</dt><dd>Entrepreneurship</dd></dl><p class="duties">I founded MeadowHub Studio and led product and business planning. I worked with the team on VR prototypes, developed and tested AI features for Meadowverse and presented our work to investors.</p><div class="relatedWork"><a class="study" href="#case-meadowverse">Meadowverse <span aria-hidden="true">↗</span></a><a class="study" href="#case-meadowdream">Meadow Dream <span aria-hidden="true">↗</span></a></div><div class="peerRoles"><span>Other roles at MeadowHub Studio</span><a href="#role-6">Creative Lead &amp; Storyteller ↗</a><a href="#role-12">AI Agent Team Builder &amp; Project Manager ↗</a></div></div><details><summary>Other experience (4)</summary><div class="job" id="role-9"><span class="jobDates">Oct – Dec 2026</span><h4>Web Developer</h4><p class="org">DAMGeeks</p><dl class="facts"><dt>Experience Type</dt><dd>Web Development</dd></dl><p class="duties">I worked on the resources section of the company website.</p><div class="relatedWork"><a class="study" href="#case-damgeeks">DAMGeeks Resources <span aria-hidden="true">↗</span></a></div></div><div class="job" id="role-12"><span class="jobDates">Jun – Aug 2025</span><h4>AI Agent Team Builder &amp; Project Manager</h4><p class="org">MeadowHub Studio</p><dl class="facts"><dt>Experience Type</dt><dd>AI Development</dd></dl><p class="duties">I built a workflow in Trae IDE for specialised agents to produce requirements, mockups and Flutter interfaces.</p><div class="relatedWork"><a class="study" href="#case-agentteam">AI agents for prototyping <span aria-hidden="true">↗</span></a></div><div class="peerRoles"><span>Other roles at MeadowHub Studio</span><a href="#role-6">Creative Lead &amp; Storyteller ↗</a><a href="#role-14">Founder, CEO &amp; AI Developer ↗</a></div></div><div class="job" id="role-13"><span class="jobDates">Jun – Aug 2025</span><h4>Game Operations &amp; Marketing Intern</h4><p class="org">Zixiang Technology · Beijing</p><dl class="facts"><dt>Experience Type</dt><dd>Game Operations</dd></dl><p class="duties">I built and maintained WordPress sites, surveyed players and helped run game promotions and community events.</p></div><div class="job" id="role-15"><span class="jobDates">Feb – Apr 2025</span><h4>Innovation Team Member</h4><p class="org">Wavemakers</p><dl class="facts"><dt>Experience Type</dt><dd>Product Design</dd></dl><p class="duties">I led competitor and market research and helped prototype a mobile app for local food and affordable meals.</p><div class="relatedWork"><a class="study" href="#case-freshdirect">FreshDirect <span aria-hidden="true">↗</span></a></div></div></details></section><section class="roleGroup"><h3>Community &amp; marketing</h3><p class="selectedRoles">Selected experience</p><div class="job" id="role-16"><span class="jobDates">Oct – Nov 2026</span><h4>Social Media Manager</h4><p class="org">Airra Labs · Vancouver</p><dl class="facts"><dt>Experience Type</dt><dd>Social Media</dd></dl><p class="duties">I managed Airra Labs’ accounts on X, Instagram and LinkedIn.</p><div class="relatedWork"><a class="related" href="https://x.com/meetirra">X ↗</a><a class="related" href="https://www.instagram.com/meetirra/">Instagram ↗</a><a class="related" href="https://www.linkedin.com/company/meetirra/posts/">LinkedIn ↗</a></div></div><div class="job" id="role-17"><span class="jobDates">Jun 2025 – Jun 2026</span><h4>Ambassador</h4><p class="org">Novita AI</p><dl class="facts"><dt>Experience Type</dt><dd>Community</dd></dl></div><details><summary>Other experience (2)</summary><div class="job" id="role-18"><span class="jobDates">Oct – Nov 2025</span><h4>Digital Marketing Strategist</h4><p class="org">GoKidu · Internship</p><dl class="facts"><dt>Experience Type</dt><dd>Marketing</dd></dl></div><div class="job" id="role-19"><span class="jobDates">Apr – Jun 2025</span><h4>Ambassador</h4><p class="org">Wavemakers</p><dl class="facts"><dt>Experience Type</dt><dd>Community</dd></dl><p class="duties">I created social content to introduce students to the national programme and its events.</p></div></details></section></noscript><!-- end history --></div>
 </section>
 <button id="feature" hidden aria-haspopup="dialog"></button>
-<section id="work" aria-labelledby="work-title">
+<section tabindex="-1" id="work" aria-labelledby="work-title">
 <div class="workhead">
-<h2 id="work-title" tabindex="-1">Projects</h2><span id="count" class="srOnly" role="status"></span>
+<h2 id="work-title" tabindex="-1"><span id="projects">All projects</span></h2><span id="count" class="srOnly" role="status"></span>
 <div class="tools">
 <label class="search">
 <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg>
@@ -458,71 +506,23 @@
 <button id="index" aria-pressed="true" title="List view" aria-label="List view"><svg viewBox="0 0 24 24"><path d="M1 5h22M1 12h22M1 19h22"/></svg></button>
 </div>
 </div></div>
-<noscript><div class="simple"><article><h3>Fungy Sudoku</h3><p>A multiplayer puzzle that turns Sudoku into a race for points.</p><a href="https://horizon.meta.com/world/766686609871537/?locale=en_US">Play on Meta Horizon ↗</a> <a href="https://www.youtube.com/watch?v=XXtp_caisso">Watch the demo ↗</a> <a href="https://developers.meta.com/vr/blog/mobile-genre-showdown-reloaded-meet-the-competition-winners/">Official award ↗</a> <a href="https://devpost.com/software/fungy-sudoku">Devpost ↗</a> <a href="https://www.instagram.com/fungy_sudoku/reel/DSoLK5BCeec/">Instagram reel ↗</a> <a href="https://linktr.ee/fungyboom">Fungy Linktree · Games &amp; Discord ↗</a> </article><article><h3>Fungy Boom</h3><p>I worked on the multiplayer game and built the Fungy Linktree and Discord communities.</p><a href="https://horizon.meta.com/world/634339489772917/">Play on Meta Horizon ↗</a> <a href="https://linktr.ee/fungyboom">Fungy Linktree · Games &amp; Discord ↗</a> <a href="https://www.instagram.com/mockbyrd_gaming/reel/DSjMC-WCdrW/">Mockbyrd Gaming · Treasure map reel ↗</a> </article><article><h3>Vision-guided pouring</h3><p>I planned the arm’s motion and ran 80 simulation trials.</p></article><article><h3>Swarm robots at play<span class="noteBadge">Project notes</span></h3><p>I prototype games with physical swarm robots.</p></article><article><h3>AI Copilot Blind</h3><p>I built speech output for an accessible workplace assistant.</p></article><article><h3>DAMGeeks Resources</h3><p>Web development for a digital asset management resource library.</p><a href="https://www.damgeeks.ca/resources/">Visit DAMGeeks Resources ↗</a> </article><article><h3>Blooming Conductor</h3><p>I built Android APKs, designed beatmaps and took part in user testing.</p><a href="https://www.meta.com/experiences/blooming-conductor/28179683564955723/">Meta Quest Store · Early Access ↗</a> <a href="https://www.youtube.com/watch?v=0GqSxWCrGiQ">Official trailer ↗</a> <a href="https://bloomingconductor.infinutshell.studio/">Game website ↗</a> <a href="https://lnkd.in/p/gguz3nxq">Developer update ↗</a> </article><article><h3>CoralCoro Quest</h3><p>I designed game systems and built the Quest 3 interface for hands and controllers.</p><a href="https://www.youtube.com/watch?v=Fss_ZwptdBo">Watch Coral Coro on YouTube ↗</a> </article><article><h3>Meadow Dream</h3><p>An iOS journal for dreams, emotions and recurring patterns.</p><a href="https://www.youtube.com/watch?v=Twsl4xqPNtc">Submission video ↗</a> <a href="https://www.youtube.com/watch?v=gj1kJh5k6Vw">Awards clip ↗</a> <a href="https://lablab.build/ai-hackathons/code-craft-ai-x-dev-hackathon/meadow-dream/meadow-dream">Project on lablab ↗</a> <a href="https://www.linkedin.com/posts/lablab-ai_drumroll-please-the-zero-limit-hackathon-activity-7350584884576370689-n9_L">Category results ↗</a> </article><article><h3>Meadowverse</h3><p>I led a team building and testing a VR meditation experience in Unity.</p><a href="https://www.youtube.com/watch?v=VzVNU0tlVGo">Watch the showcase presentation ↗</a> <a href="https://devpost.com/software/meadowverse">Devpost ↗</a> </article><article><h3>AI agents for prototyping<span class="noteBadge">Project notes</span></h3><p>I connected product planning, interface design and Flutter prototyping.</p></article><article><h3>SnapMotion</h3><p>An AR prototype for reaching exercises on Snap Spectacles.</p><a href="https://www.youtube.com/watch?v=dwXefI3WYGA">Watch the demo ↗</a> <a href="https://devpost.com/software/snapmotion">Devpost ↗</a> <a href="https://github.com/cluo0005/Ball-game">View on GitHub ↗</a> </article><article><h3>InfiNutshell Studio</h3><p>I built the studio website and worked on Blooming Conductor and Fungy Boom.</p><a href="https://infinutshellstudio.wordpress.com/">Visit InfiNutshell Studio ↗</a> <a href="https://linktr.ee/fungyboom">Fungy Linktree · Games &amp; Discord ↗</a> </article><article><h3>Constellation</h3><p>I designed the interface for an astronomy game built around music.</p><a href="https://www.youtube.com/watch?v=YBC3RdKj-FE">Watch the game ↗</a> </article><article><h3>Varan’s Seals</h3><p>I adapted 3D assets and helped design and playtest puzzles.</p><a href="https://www.youtube.com/watch?v=X0S7YNX0KZw">UBC showcase video ↗</a> </article><article><h3>mentAImage</h3><p>Website development, accessibility and testing for a mental wellness platform.</p><a href="https://www.mentaimage.com/">Visit mentAImage ↗</a> </article><article><h3>Portal of Time</h3><p>A Meadowverse short film I co-directed, acted in, edited and narrated.</p><a href="https://www.youtube.com/watch?v=l64DbHXA_ac">Watch the short film ↗</a> </article><article><h3>FreshDirect<span class="noteBadge">Project notes</span></h3><p>A mobile concept connecting local produce and affordable meals.</p></article><article><h3>Mortgage Default Analysis<span class="noteBadge">Project notes</span></h3><p>I cleaned and plotted mortgage data to explore patterns in defaults.</p></article></div></noscript>
+<noscript><div class="simple"><article id="case-sudoku"><h3>Fungy Sudoku</h3><p>On a shared Sudoku board, placing the right piece can give another player the winning move.</p><dl class="facts"><dt>My Role</dt><dd>Developer · Mobile Interaction, User Testing &amp; Community Setup</dd><dt>Team</dt><dd>Chrysta Luo &amp; Faye Fei</dd><dt>Project Type</dt><dd>Multiplayer Game</dd><dt>Period</dt><dd>2025</dd><dt>Tools &amp; Methods</dt><dd>Meta Horizon Worlds, Focused Interaction, Custom UI, User Testing</dd><dt>Recognition</dt><dd>Best use of Focused Interaction</dd></dl><h4>My Contribution</h4><p>I worked on mobile interaction with Faye Fei and set up the community spaces for the game.</p><h4>The competition</h4><p>In December 2025, Faye Fei and I won Best use of Focused Interaction at Meta Horizon’s Mobile Genre Showdown Reloaded. The prize for our category was US$50,000.</p><h4>The shared board</h4><p>We replaced numbers with coloured mushrooms. Players race to finish a row, column or block. Whoever places the last piece earns the bonus, so timing matters as much as finding a valid move.</p><h4>Mobile controls</h4><p>Players can switch to a focused view to place or remove mushrooms. The shared board builds on the grid checks, camera controls and multiplayer synchronisation our team developed for Fungy Boom.</p><h4>User Testing</h4><p>I conducted user testing during development of Fungy Sudoku.</p><h4>Beyond the board</h4><p>I built the Fungy Sudoku Discord server from scratch. I gave Sudoku its own section on the Fungy Linktree, alongside Fungy Boom.</p><a href="https://horizon.meta.com/world/766686609871537/?locale=en_US">Play on Meta Horizon ↗</a> <a href="https://www.youtube.com/watch?v=XXtp_caisso">Watch the demo ↗</a> <a href="https://developers.meta.com/vr/blog/mobile-genre-showdown-reloaded-meet-the-competition-winners/">Official award ↗</a> <a href="https://devpost.com/software/fungy-sudoku">Devpost ↗</a> <a href="https://www.instagram.com/fungy_sudoku/reel/DSoLK5BCeec/">Instagram reel ↗</a> <a href="https://linktr.ee/fungyboom">Fungy Linktree · Games &amp; Discord ↗</a> </article><article id="case-boom"><h3>Fungy Boom</h3><p>Players plant spores, spread across tiles and set off explosive combinations. The map also hides gifts for players who follow the clues.</p><dl class="facts"><dt>My Role</dt><dd>Meta Horizon World Creator Partner · Game development &amp; community setup</dd><dt>Context</dt><dd>InfiNutshell Studio · Singapore internship · Meta Horizon Worlds</dd><dt>Tools &amp; Methods</dt><dd>Meta Horizon Worlds, TypeScript, Linktree, Discord</dd></dl><h4>My role</h4><p>I worked on Fungy Boom during my internship with InfiNutshell Studio in Singapore. Our team later adapted the multiplayer systems for Fungy Sudoku.</p><h4>The Linktree</h4><p>I designed and built the entire Fungy Linktree. I organised the links by game so players can open a world, follow its Instagram account or join the right Discord server.</p><h4>Two communities</h4><p>I set up the Discord servers for Fungy Boom and Fungy Sudoku from scratch. Each game has its own entry on the Linktree.</p><a href="https://horizon.meta.com/world/634339489772917/">Play on Meta Horizon ↗</a> <a href="https://linktr.ee/fungyboom">Fungy Linktree · Games &amp; Discord ↗</a> <a href="https://www.instagram.com/mockbyrd_gaming/reel/DSjMC-WCdrW/">Mockbyrd Gaming · Treasure map reel ↗</a> </article><article id="case-pouring"><h3>Vision-guided pouring</h3><p>How can a robot tip a bottle without moving its opening away from the cup?</p><dl class="facts"><dt>My Role</dt><dd>Robot motion, simulation &amp; validation</dd><dt>Team</dt><dd>Chrysta Luo &amp; Siran Liu</dd><dt>Project Type</dt><dd>Engineering Simulation</dd><dt>Period</dt><dd>2026</dd><dt>Tools &amp; Methods</dt><dd>C++17, ROS 2, MoveIt 2, Gazebo Classic</dd></dl><h4>My work</h4><p>I built the simulated UR7e workcell, integrated its camera and gripper, and developed the motion planner. I ran all 80 simulation trials. Siran Liu developed the perception pipeline, liquid model and feedback controller.</p><h4>On this site</h4><p>I animated a regular-cup pour in 3D using data from a Gazebo simulation. The browser interpolates simplified tilt and fill keyframes and uses inverse kinematics to illustrate a fixed pivot. The figures below describe the logged simulation. This 16.08-second excerpt shows the pour and stop. It reached 149.944 mL against a 150 mL target. The largest horizontal offset from the simulated cup centre during flow was 3.34 mm. The side view in Stories compares two ideal pivot points.</p><h4>A pivot at the spout</h4><p>If the gripper only turns in place, the bottle opening swings sideways. My planner rotates the bottle around a point above the detected rim. It checks the arm’s motion in one-degree steps and can switch axes if a path would collide or force a joint to jump.</p><h4>Simulation results</h4><p>All 60 main trials and 20 supplementary trials passed at a 150 mL target. The supplementary batch paired a mug with the viscous liquid model.</p><h4>Limits</h4><p>The robot had to return and release the bottle, finish within 5 mL of the target and spill at most 1 mL. The liquid was modelled, and trials reused some layouts. These results apply to the simulation.</p></article><article id="case-spin"><h3>Swarm Robots at Play<span class="noteBadge">Academic Research</span></h3><p>Exploring playful human–robot interaction through physical swarm robots.</p><dl class="facts"><dt>My Role</dt><dd>Human–Robot Interaction Research Assistant</dd><dt>Institution</dt><dd>University of British Columbia</dd><dt>Research Lab</dt><dd>SPIN Lab</dd><dt>Research Supervisor</dt><dd><a href="https://www.cs.ubc.ca/~maclean/">Prof. Karon MacLean ↗</a></dd><dt>Project Type</dt><dd>Academic Research</dd><dt>Period</dt><dd>Jan 2026 – Present</dd><dt>Tools &amp; Methods</dt><dd>Game Development, Physical Prototyping, User Studies, Qualitative Coding</dd></dl><h4>Research Question</h4><p>How do players interpret a robot character’s movements and tactile cues during play?</p><h4>My Contribution</h4><p>I design games that bring physical swarm robots into play at SPIN Lab.</p><h4>Approach</h4><p>I design robot characters and adapt each physical robot’s appearance to match its role in the game.</p><h4>Evaluation</h4><p>I collected user study data and coded open-ended responses about movement and touch.</p></article><article id="case-copilot"><h3>AI Copilot Blind</h3><p>An accessible workplace assistant reads image descriptions aloud.</p><dl class="facts"><dt>My Role</dt><dd>AI Developer</dd><dt>Institution</dt><dd>Tsinghua University</dd><dt>Research Supervisor</dt><dd><a href="https://www.icenter.tsinghua.edu.cn/szgk/gcsysjsdw.htm">Zhen Chen · Staff directory ↗</a></dd><dt>Project Type</dt><dd>Academic Research Project</dd><dt>Period</dt><dd>Jan – Jul 2024</dd><dt>Tools &amp; Methods</dt><dd>Python, Text-to-Speech, Speech Synthesis, Pronunciation Testing, First-Word Latency Testing, Usability Testing</dd></dl><h4>Research Question</h4><p>How clearly and how quickly can a workplace assistant read an image description aloud?</p><h4>My Contribution</h4><p>I developed and tested the text-to-speech component of AI Copilot Blind.</p><h4>Approach</h4><p>My Python component received a written image description and converted it to speech.</p><h4>Evaluation</h4><p>I listened for pronunciation errors and tested the delay before the first spoken word.</p></article><article id="case-damgeeks"><h3>DAMGeeks Resources</h3><p>A resource library for teams managing digital assets and marketing technology.</p><dl class="facts"><dt>My Role</dt><dd>Web Developer</dd><dt>Context</dt><dd>DAMGeeks · Oct – Dec 2026</dd></dl><h4>My work</h4><p>I worked as a web developer at DAMGeeks, contributing to the resources section of its website.</p><h4>The page</h4><p>Readers can browse article summaries, find recent posts and explore the archive by category or date.</p><a href="https://www.damgeeks.ca/resources/">Visit DAMGeeks Resources ↗</a> </article><article id="case-blooming"><h3>Blooming Conductor</h3><p>In this VR rhythm game, players conduct music with their hands and watch a garden respond to each beat.</p><dl class="facts"><dt>My Role</dt><dd>AI &amp; XR Developer Intern · Unity builds, beatmaps and user testing</dd><dt>Context</dt><dd>InfiNutshell Studio · Singapore · Nov 2025 – Feb 2026</dd><dt>Tools &amp; Methods</dt><dd>Unity, Android APKs, Meta Quest</dd></dl><h4>My work</h4><p>I built and deployed Android APKs from Unity and designed beatmaps that set the timing of player gestures. I also took part in user testing during development.</p><h4>Playing by hand</h4><p>Players follow the music by raising, waving or pointing their hands. Hand tracking lets them play without controllers.</p><h4>Release</h4><p>InfiNutshell Studio released Blooming Conductor on the Meta Quest Store in Early Access.</p><a href="https://www.meta.com/experiences/blooming-conductor/28179683564955723/">Meta Quest Store · Early Access ↗</a> <a href="https://www.youtube.com/watch?v=0GqSxWCrGiQ">Official trailer ↗</a> <a href="https://bloomingconductor.infinutshell.studio/">Game website ↗</a> <a href="https://lnkd.in/p/gguz3nxq">Developer update ↗</a> </article><article id="case-coralcoro"><h3>CoralCoro Quest</h3><p>An XR rhythm game that brings an environmental theme into musical play.</p><dl class="facts"><dt>My Role</dt><dd>XR Game Designer &amp; Developer</dd><dt>Context</dt><dd>Tsinghua University · Remote · Oct 2024 – Feb 2025</dd><dt>Tools &amp; Methods</dt><dd>Unity, Meta Quest 3, Hand Tracking</dd></dl><h4>Game concept</h4><p>I developed the concept for a rhythm game centred on sustainability. The design connected an environmental theme with the timing and feedback of a music game.</p><h4>Gameplay systems</h4><p>I led the design and documentation of stamina, rewards, animations and progression guidance, including how players learn the rules and track their scores.</p><h4>Two ways to play</h4><p>I implemented and refined the Unity interface for Meta Quest 3. Players can interact using tracked hands or controllers. My work focused on making the interface respond consistently across both input methods.</p><a href="https://www.youtube.com/watch?v=Fss_ZwptdBo">Watch Coral Coro on YouTube ↗</a> </article><article id="case-meadowdream"><h3>Meadow Dream</h3><p>How do you capture a dream before it fades, without stopping to analyse it?</p><dl class="facts"><dt>My Role</dt><dd>Product Planning · UI/UX Design · iOS Development · AI Integration</dd><dt>Team</dt><dd>Team Meadow Dream</dd><dt>Context</dt><dd>MeadowHub Studio · Trae AI IDE · Zero Limits Hackathon · June 2025</dd><dt>Tools &amp; Methods</dt><dd>Product Planning, UI/UX Design, SwiftUI, Firebase, Novita AI, Trae IDE, Functional Testing</dd><dt>Recognition</dt><dd>Best Use of Novita AI</dd></dl><h4>My contribution</h4><p>I proposed Meadow Dream, planned the full feature set and designed the user experience and interface. I contributed to SwiftUI development and helped integrate Novita AI.</p><h4>Write first, interpret later</h4><p>We separated journaling from interpretation. You can write down a dream, tag a feeling and return to it later. Novita AI generates a reading only when you ask for one.</p><h4>Functional testing</h4><p>I tested the app’s functions myself and helped present the project.</p><h4>Team recognition</h4><p>Our team took second place in the Best Use of Novita AI category at the 2025 Zero Limits Hackathon.</p><a href="https://www.youtube.com/watch?v=Twsl4xqPNtc">Submission video ↗</a> <a href="https://www.youtube.com/watch?v=gj1kJh5k6Vw">Awards clip ↗</a> <a href="https://lablab.build/ai-hackathons/code-craft-ai-x-dev-hackathon/meadow-dream/meadow-dream">Project on lablab ↗</a> <a href="https://www.linkedin.com/posts/lablab-ai_drumroll-please-the-zero-limit-hackathon-activity-7350584884576370689-n9_L">Category results ↗</a> </article><article id="case-meadowverse"><h3>Meadowverse</h3><p>What should change from one meditation session to the next, and what should stay familiar?</p><dl class="facts"><dt>My Role</dt><dd>Founder, CEO &amp; AI Developer</dd><dt>Context</dt><dd>MeadowHub Studio · Feb – Jun 2025</dd><dt>Tools &amp; Methods</dt><dd>Unity, C#</dd></dl><h4>The experience</h4><p>We built guided meditation sessions in virtual landscapes with AI-assisted recommendations, progress tracking and multilingual support.</p><h4>My work</h4><p>I founded MeadowHub Studio and led a team building interactive Unity demos. I designed and tested early AI features with users and domain experts, then used their feedback to refine the concept.</p><h4>From demo to pitch</h4><p>I wrote the business plan, researched the market and pitched the platform to investors. The linked presentation is from the Tri-Mentorship showcase.</p><h4>Future plans</h4><p>I planned a way for creators to contribute 360° videos and Unity scenes. I also explored the idea of connecting brainwave sensors. These were proposals for a future version.</p><a href="https://www.youtube.com/watch?v=VzVNU0tlVGo">Watch the showcase presentation ↗</a> <a href="https://devpost.com/software/meadowverse">Devpost ↗</a> </article><article id="case-agentteam"><h3>AI agents for prototyping<span class="noteBadge">Project notes</span></h3><p>How can a small team move from a product brief to a mobile interface?</p><dl class="facts"><dt>My Role</dt><dd>AI Agent Team Builder &amp; Project Manager</dd><dt>Context</dt><dd>MeadowHub Studio · Jun – Aug 2025</dd></dl><h4>Dividing the work</h4><p>I configured three specialised agents in Trae IDE using Novita AI’s model APIs. The agents took on product planning, interface design and mobile development.</p><h4>Handoffs</h4><p>I wrote prompts to produce product requirements, UI mockups and Flutter interfaces. I set up shared memory so each stage could use the context from the one before it.</p></article><article id="case-snapmotion"><h3>SnapMotion</h3><p>How can a virtual tennis ball turn a repetitive arm exercise into a clear, visible goal?</p><dl class="facts"><dt>My Role</dt><dd>AR prototyping and gameplay scripting</dd><dt>Context</dt><dd>Immerse the Bay Hackathon at Stanford · Team project · Nov 2024</dd><dt>Tools &amp; Methods</dt><dd>Snap Spectacles, Lens Studio, JavaScript</dd></dl><h4>Design goal</h4><p>Our team designed SnapMotion for rehabilitation exercises. A virtual tennis ball gives the player a target to reach for with an arm movement.</p><h4>My work</h4><p>I worked on the rising ball, the red target line and the collision logic that detects when the ball meets the target.</p><a href="https://www.youtube.com/watch?v=dwXefI3WYGA">Watch the demo ↗</a> <a href="https://devpost.com/software/snapmotion">Devpost ↗</a> <a href="https://github.com/cluo0005/Ball-game">View on GitHub ↗</a> </article><article id="case-infinutshell"><h3>InfiNutshell Studio</h3><p>I developed the studio’s WordPress website as part of an internship spanning web development, XR and digital marketing.</p><dl class="facts"><dt>My Role</dt><dd>AI &amp; XR Developer · Digital Marketing &amp; Operations Intern</dd><dt>Context</dt><dd>InfiNutshell Studio · Singapore · Nov 2025 – Feb 2026</dd></dl><h4>Website and outreach</h4><p>Alongside the site, I created and scheduled social posts, tracked engagement and used those results to adjust the content plan.</p><h4>Fungy Boom</h4><p>I worked on Fungy Boom for Meta Horizon and built the Fungy Linktree. Players can find both games, their social channels and their Discord communities in one place.</p><h4>Blooming Conductor</h4><p>I built and deployed Unity APKs for this VR rhythm game, designed beatmaps and took part in user testing. The game is now in Early Access on Meta Quest.</p><h4>Research</h4><p>I compared XR and rhythm games to inform product positioning and feature discussions.</p><a href="https://infinutshellstudio.wordpress.com/">Visit InfiNutshell Studio ↗</a> <a href="https://linktr.ee/fungyboom">Fungy Linktree · Games &amp; Discord ↗</a> </article><article id="case-constellation"><h3>Constellation</h3><p>Constellation Science Popularizing is a music game that introduces players to the night sky.</p><dl class="facts"><dt>My Role</dt><dd>UI Design</dd><dt>Context</dt><dd>Tsinghua University · Apr – Jun 2024</dd><dt>Tools &amp; Methods</dt><dd>Unity, Adobe Photoshop</dd></dl><h4>My work</h4><p>I focused on the game’s user interface. Our team combined music with an introduction to constellations.</p><a href="https://www.youtube.com/watch?v=YBC3RdKj-FE">Watch the game ↗</a> </article><article id="case-varan"><h3>Varan’s Seals</h3><p>Our 3D puzzle game won Best Concept at the 2023 UBC Game Development End Year Showcase.</p><dl class="facts"><dt>My Role</dt><dd>Art &amp; 3D Game Developer</dd><dt>Context</dt><dd>UBC Game Development · Vancouver · Oct 2022 – May 2023</dd><dt>Tools &amp; Methods</dt><dd>3D Asset Integration, Puzzle Design, Playtesting</dd><dt>Recognition</dt><dd>Best Concept</dd></dl><h4>Art direction in practice</h4><p>I selected and adapted existing 3D models to fit the story, integrated the assets in the game engine and optimised their performance.</p><h4>Puzzle design</h4><p>I helped develop puzzle ideas and refined them with the team through brainstorming and playtesting.</p><h4>Showcase</h4><p>Our team presented the game to more than 80 attendees at the 2023 showcase, where it received the Best Concept award.</p><a href="https://www.youtube.com/watch?v=X0S7YNX0KZw">UBC showcase video ↗</a> </article><article id="case-mentaimage"><h3>mentAImage</h3><p>I worked on the mentAImage website with a focus on how people with different cognitive needs navigate it across devices.</p><dl class="facts"><dt>My Role</dt><dd>AI &amp; Inclusive Strategy Intern</dd><dt>Context</dt><dd>mentAImage · Montreal, QC · Jul – Sep 2025</dd></dl><h4>Site development</h4><p>I developed the website and led work on usability, search visibility and accessibility across devices.</p><h4>User testing</h4><p>I coordinated testing sessions and collected feedback to guide changes to the product interface.</p><h4>Communication</h4><p>I compared competing products, developed a social media strategy and prepared materials for HR teams, clinicians and investors.</p><a href="https://www.mentaimage.com/">Visit mentAImage ↗</a> </article><article id="case-portal"><h3>Portal of Time</h3><p>What happens to a sense of identity when an AI becomes a companion in a virtual world?</p><dl class="facts"><dt>My Role</dt><dd>Creative Lead, Co-Director &amp; Actor</dd><dt>Context</dt><dd>MeadowHub Studio · Jan – Apr 2025</dd></dl><h4>My work</h4><p>I developed the story and led the scriptwriting. I co-directed the shoot and acted in the film, then edited it and recorded the voice-over.</p><a href="https://www.youtube.com/watch?v=l64DbHXA_ac">Watch the short film ↗</a> </article><article id="case-freshdirect"><h3>FreshDirect<span class="noteBadge">Project notes</span></h3><p>How could a household on a tight budget plan meals around locally available produce?</p><dl class="facts"><dt>My Role</dt><dd>Market research &amp; UI prototyping</dd><dt>Context</dt><dd>Wavemakers · Feb – Apr 2025</dd></dl><h4>The concept</h4><p>Our team proposed an app to connect people with local farmers and suggest personalised recipes within their budget.</p><h4>My work</h4><p>I led market research and competitor analysis, helped prototype the interface and contributed to the pitch and peer reviews.</p></article><article id="case-mortgage"><h3>Mortgage Default Analysis<span class="noteBadge">Project notes</span></h3><p>An exploratory analysis of mortgage defaults.</p><dl class="facts"><dt>My Role</dt><dd>Data preparation &amp; visualisation</dd><dt>Context</dt><dd>University of British Columbia</dd></dl><h4>My work</h4><p>I used Python and pandas to clean and merge related datasets, then plotted the data to explore patterns in mortgage defaults.</p></article><article id="case-soccer"><h3>RL Robot Soccer Challenge</h3><p>How can simulated robots learn to play in a three-on-three match?</p><dl class="facts"><dt>My Role</dt><dd>Reinforcement learning algorithm design and implementation</dd><dt>Context</dt><dd>Team entry · MotrixArena S2 · June 2026</dd><dt>Project Type</dt><dd>Industry Competition · Company Team</dd><dt>Tools &amp; Methods</dt><dd>Reinforcement Learning, Robot Simulation</dd><dt>Recognition</dt><dd>Award of Excellence</dd></dl><h4>The setting</h4><p>I represented a company team in the MotrixArena S2 3v3 RL Robot Soccer Challenge. The competition brought embodied intelligence into a simulated soccer match.</p><h4>My contribution</h4><p>I independently designed the reinforcement learning algorithms and implemented them for the robots.</p><h4>Team result</h4><p>Our entry received the Award of Excellence in June 2026. The result is a competition distinction, not a measure of performance on physical robots.</p></article></div></noscript>
 <div id="no-results" hidden>No matching projects. <button id="reset">Clear filters</button></div>
 <div class="covers"></div><div class="rows" id="workRows"></div>
 <button class="revealWork" id="expand" hidden aria-expanded="false" aria-controls="workRows"></button>
-</section>
-<section id="honors" aria-labelledby="honors-title">
- <div class="awardHead">
-  <h2 id="honors-title">Awards <em>&amp;</em><br> certificates</h2>
-  <section class="credential" aria-labelledby="cert-title">
-   <h3 class="label" id="cert-title"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M7 7h10M7 11h4"/><circle cx="16" cy="15" r="3.5"/><path d="M14 18v4l2-1.5 2 1.5v-4"/></svg> Selected certifications &amp; training</h3>
-   <ul>
-    <li><h4>TCPS 2 · Research ethics</h4>
-     <p>Ethical Conduct for Research Involving Humans</p>
-     <p>Government of Canada · <time datetime="2025-09">Sep 2025</time></p></li>
-    <li><h4>WHMIS · General audience</h4>
-     <p>Workplace Hazardous Materials Information System</p>
-     <p>University of British Columbia · <time datetime="2026-12">Dec 2026</time></p></li>
-    <li><h4>Privacy and Information Security Training</h4>
-     <p>Allegis Group · <time datetime="2025-09">Sep 2025</time></p></li>
-   </ul>
-  </section>
- </div>
- <div class="awardList">
- <ul><li class="honor" id="motrixarena"><time class="jobDates" datetime="2026-06-22" title="June 22, 2026">Jun 2026</time><div><h3>Award of Excellence</h3><p>MotrixArena S2 3v3 RL Robot Soccer Challenge</p>
- <p class="motrix-role" style="max-width:60ch;margin-top:14px;color:var(--ink);line-height:1.52">I represented a company team in this challenge. I independently designed and implemented the reinforcement learning algorithms for our robots.</p>
- <p class="motrix-fields" style="margin-top:11px;color:var(--accent);font-size:14px">Robotics simulation · Embodied intelligence</p></div></li>
-<li class="honor"><time class="jobDates" datetime="2025-12">Dec 2025</time><div><h3>Best use of Focused Interaction</h3><p>Meta Horizon · Mobile Genre Showdown Reloaded · US$50,000 category prize</p><button class="related" data-story="sudoku" aria-haspopup="dialog">Fungy Sudoku <svg><use href="#ext"/></svg></button></div></li>
-<li class="honor" id="inclusive"><span class="jobDates">Dec 2025</span><div><h3>Most Inclusive Design Award</h3><p>University of British Columbia · Course project related to human–robot interaction</p></div></li>
-<li class="honor"><span class="jobDates">Jul 2025</span><div><h3>2nd place · Best Use of Novita AI</h3><p>Zero Limits Hackathon · lablab.ai</p><button class="related" data-story="meadowdream" aria-haspopup="dialog">Meadow Dream <svg><use href="#ext"/></svg></button></div></li>
-<li class="honor"><span class="jobDates">Jul 2024</span><div><h3>Student Entrepreneurship Fund recipient</h3><p>Tsinghua University</p></div></li>
-<li class="honor"><span class="jobDates">Jun 2024</span><div><h3>Gold Award</h3><p>Beijing University Student Entrepreneurship Competition</p></div></li>
-<li class="honor"><span class="jobDates">May 2024</span><div><h3>First Prize</h3><p>Tsinghua University Entrepreneurship Course</p></div></li>
-<li class="honor"><span class="jobDates">Apr 2023</span><div><h3>Best Concept</h3><p>UBC Game Development · End Year Showcase</p><button class="related" data-story="varan" aria-haspopup="dialog">Varan’s Seals <svg><use href="#ext"/></svg></button></div></li></ul>
- <details id="otherHonors" open>
- <summary>
-   <span>Academic, exchange &amp; arts honors</span>
-   <span class="disclose"><span class="whenClosed">Show 5 more</span><span class="whenOpen">Show less</span><svg aria-hidden="true"><use href="#down"/></svg></span>
- </summary>
- <ul><li class="honor"><time class="jobDates" datetime="2024-12">Dec 2024</time><div><h3>Dean’s List</h3><p>University of Washington, Seattle</p></div></li>
-<li class="honor"><span class="jobDates">Sep 2024</span><div><h3>Go Global Award · University of Washington exchange</h3><p>Issued by the University of British Columbia</p></div></li>
-<li class="honor"><span class="jobDates">Jan 2024</span><div><h3>Go Global Award · Tsinghua University exchange</h3><p>Issued by the University of British Columbia</p></div></li>
-<li class="honor"><span class="jobDates">Jun 2024</span><div><h3>Excellence Prize · Korean calligraphy</h3><p>First Korean Calligraphy Competition · Language Center, Tsinghua University</p></div></li>
-<li class="honor"><span class="jobDates">Jun 2023</span><div><h3>Summer Abroad Award · UC Berkeley</h3><p>Issued by the University of British Columbia</p></div></li></ul>
- </details>
- </div>
-</section>
-<section id="experience" aria-labelledby="exp-title">
-<div class="expMenu"><h2 id="exp-title">Experience</h2>
-<div class="disciplines" role="group" aria-label="Explore experience by field"></div>
-</div><div id="history"><!-- TODO: Verify Airra vs meetirra handle -->
-<!-- static history --><noscript><section class="roleGroup"><h3>Research &amp; robotics</h3><div class="job"><span class="jobDates">Dec 2026 – Present</span><h4>Robotics Research Assistant</h4><p class="org">PRIME Robotics Lab · UBC Mechanical Engineering</p><p class="duties">I work on robot simulation in Gazebo and MuJoCo.</p></div><div class="job"><span class="jobDates">Oct 2026 – Present</span><h4>Robotics Software Engineer</h4><p class="org">Tsinghua University</p><p class="duties">I simulate humanoid robots and robotic arms in Gazebo and MuJoCo.</p></div><details><summary>More experience (2)</summary><div class="job"><span class="jobDates">Jan 2026 – Present</span><h4>Human–Robot Interaction Research Assistant</h4><p class="org">SPIN Lab · University of British Columbia</p><p class="duties">I prototype games with physical robots for human–robot interaction research.</p></div><div class="job"><span class="jobDates">Jan – Jul 2024</span><h4>AI Developer</h4><p class="org">Tsinghua University</p><p class="duties">I developed text-to-speech features for an accessible workplace assistant.</p></div></details></section><section class="roleGroup"><h3>Games, XR &amp; film</h3><div class="job"><span class="jobDates">Jun 2025 – Present</span><h4>Meta Horizon World Creator Partner</h4><p class="org">Meta Horizon</p><p class="duties">I worked on Fungy Boom and the award-winning Fungy Sudoku. I also built the Discord servers for both games from scratch.</p></div><div class="job"><span class="jobDates">Sep – Oct 2025</span><h4>Play Tester</h4><p class="org">Electronic Arts · Vancouver</p><p class="duties">I playtested games and shared feedback on usability.</p></div><details><summary>More experience (3)</summary><div class="job"><span class="jobDates">Jan – Apr 2025</span><h4>Creative Lead &amp; Storyteller</h4><p class="org">MeadowHub Studio</p><p class="duties">I led the writing for Portal of Time, co-directed the shoot and acted in the film. I also edited it and recorded the narration.</p></div><div class="job"><span class="jobDates">Oct 2024 – Feb 2025</span><h4>XR Game Designer &amp; Developer</h4><p class="org">Tsinghua University · Remote</p><p class="duties">I designed stamina, rewards, animations and progression guidance. I built the Quest 3 interface for hand tracking and controllers.</p></div><div class="job"><span class="jobDates">Oct 2022 – May 2023</span><h4>Art &amp; 3D Game Developer</h4><p class="org">UBC Game Development · Vancouver</p><p class="duties">I adapted 3D assets for the game and helped design, playtest and refine puzzles.</p></div></details></section><section class="roleGroup"><h3>Web &amp; product</h3><div class="job"><span class="jobDates">Oct – Dec 2026</span><h4>Web Developer</h4><p class="org">DAMGeeks</p><p class="duties">I worked on the resources section of the company website.</p></div><div class="job"><span class="jobDates">Nov 2025 – Feb 2026</span><h4>AI &amp; XR Developer · Digital Marketing &amp; Operations</h4><p class="org">InfiNutshell Studio · Internship · Singapore</p><p class="duties">I built the studio website. For Blooming Conductor, I prepared Unity builds, designed beatmaps and took part in user testing. I also worked on Fungy Boom and created its Linktree.</p></div><details><summary>More experience (5)</summary><div class="job"><span class="jobDates">Jul – Sep 2025</span><h4>AI &amp; Inclusive Strategy Intern</h4><p class="org">mentAImage · Internship · Montreal, QC</p><p class="duties">I developed the website, led usability, accessibility and SEO work, and coordinated user testing.</p></div><div class="job"><span class="jobDates">Jun – Aug 2025</span><h4>AI Agent Team Builder &amp; Project Manager</h4><p class="org">MeadowHub Studio</p><p class="duties">I built a workflow in Trae IDE for specialised agents to produce requirements, mockups and Flutter interfaces.</p></div><div class="job"><span class="jobDates">Jun – Aug 2025</span><h4>Game Operations &amp; Marketing Intern</h4><p class="org">Zixiang Technology · Beijing</p><p class="duties">I built and maintained WordPress sites, surveyed players and helped run game promotions and community events.</p></div><div class="job"><span class="jobDates">Feb – Jun 2025</span><h4>Founder, CEO &amp; AI Developer</h4><p class="org">MeadowHub Studio</p><p class="duties">I led the Meadowverse team, tested AI-guided VR experiences and presented our work to investors.</p></div><div class="job"><span class="jobDates">Feb – Apr 2025</span><h4>Innovation Team Member</h4><p class="org">Wavemakers</p><p class="duties">I led competitor and market research and helped prototype a mobile app for local food and affordable meals.</p></div></details></section><section class="roleGroup"><h3>Community &amp; marketing</h3><div class="job"><span class="jobDates">Oct – Nov 2026</span><h4>Social Media Manager</h4><p class="org">Airra Labs · Vancouver</p><p class="duties">I managed Airra Labs’ accounts on X, Instagram and LinkedIn.</p><div class="relatedWork"><a class="related" href="https://x.com/meetirra">X ↗</a><a class="related" href="https://www.instagram.com/meetirra/">Instagram ↗</a><a class="related" href="https://www.linkedin.com/company/meetirra/posts/">LinkedIn ↗</a></div></div><div class="job"><span class="jobDates">Apr – Jun 2025</span><h4>Ambassador</h4><p class="org">Wavemakers</p><p class="duties">I created social content to introduce students to the national programme and its events.</p></div><details><summary>More experience (2)</summary><div class="job"><span class="jobDates">Jun 2025 – Jun 2026</span><h4>Ambassador</h4><p class="org">Novita AI</p></div><div class="job"><span class="jobDates">Oct – Nov 2025</span><h4>Digital Marketing Strategist</h4><p class="org">GoKidu · Internship</p></div></details></section></noscript><!-- end history --></div>
 </section>
 <!-- LinkedIn, GitHub and Devpost marks from Simple Icons v11.15.0. -->
 <section id="contact">
 <div><div class="label accent"><span class="signal"></span>Contact</div>
 <h2>Let’s <em>talk.</em></h2><a class="touch direct" data-link="linkedin" href="https://linkedin.com/in/c-luoai"><svg aria-hidden="true" focusable="false" class="contactMark" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>Connect on LinkedIn <svg><use href="#ext"/></svg></a>
-<div class="contactExtras">
- <!-- TODO: add resume.pdf -->
- <a class="extraAction" data-resume="./resume.pdf" data-ready="false" aria-disabled="true" role="link" aria-describedby="contactNote">Download Resume (PDF)</a>
- <!-- TODO: replace with real email -->
- <button type="button" class="extraAction" id="copyEmail" data-email="" disabled aria-describedby="contactNote">Copy Email</button>
+
+
+<!-- start actions -->
+
+<!-- end actions -->
+<p id="contactNote" role="status"></p>
 </div>
-<p id="contactNote" role="status">Résumé and email unavailable. Please reach me on LinkedIn.</p>
-</div>
-<div class="statement"><div id="aboutText"><noscript><p>What makes a robot feel playful? How can you conduct music in VR with just your hands?</p><p>I explore questions like these through design, code and user research. Watching someone try an early version often changes what I build next.</p><p>If you’re working on a product, a game or a research project, I’d love to build a prototype with you.</p></noscript></div>
+<div class="statement"><div id="aboutText"><noscript><p>I’d love to compare notes on human–robot interaction, accessible AI and XR. If you have a research question or a prototype you’d like to test together, tell me about it on LinkedIn.</p></noscript></div>
 <div class="social"><a data-link="github" href="https://github.com/cluo0005"><svg aria-hidden="true" focusable="false" class="contactMark" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub <svg><use href="#ext"/></svg></a><a data-link="devpost" href="https://devpost.com/cluo0005"><svg aria-hidden="true" focusable="false" class="contactMark" viewBox="0 0 24 24"><path d="M6.002 1.61L0 12.004 6.002 22.39h11.996L24 12.004 17.998 1.61zm1.593 4.084h3.947c3.605 0 6.276 1.695 6.276 6.31 0 4.436-3.21 6.302-6.456 6.302H7.595zm2.517 2.449v7.714h1.241c2.646 0 3.862-1.55 3.862-3.861.009-2.569-1.096-3.853-3.767-3.853Z"/></svg>Devpost <svg><use href="#ext"/></svg></a></div></div>
 </section>
 </main>
@@ -547,6 +547,7 @@
 <div class="spec"></div>
 <div id="projectLinks" class="resources"></div>
 <div id="reel"></div>
+<div id="studyLinks"></div>
 <div id="results" hidden></div>
 <div id="notes"></div>
 <div id="relatedCases" class="relatedWork" hidden></div>

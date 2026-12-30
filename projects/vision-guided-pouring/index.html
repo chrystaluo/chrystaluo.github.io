@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vision-Guided Robotic Pouring | Chrysta Luo</title><meta name="description" content="Chrysta Luo built a simulated UR7e workcell and planned pouring motions with ROS 2 and MoveIt 2. Explore the pivot geometry and results from 80 Gazebo simulation trials.">
+<link rel="canonical" href="https://chrystaluo.github.io/projects/vision-guided-pouring/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vision-Guided Robotic Pouring | Chrysta Luo">
+<meta property="og:description" content="Chrysta Luo built a simulated UR7e workcell and planned pouring motions with ROS 2 and MoveIt 2. Explore the pivot geometry and results from 80 Gazebo simulation trials.">
+<meta property="og:url" content="https://chrystaluo.github.io/projects/vision-guided-pouring/">
+<meta property="og:image" content="https://chrystaluo.github.io/social/pouring.jpg">
+<meta property="og:image:alt" content="Vision-guided pouring with the UR7e">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vision-Guided Robotic Pouring | Chrysta Luo">
+<meta name="twitter:description" content="Chrysta Luo built a simulated UR7e workcell and planned pouring motions with ROS 2 and MoveIt 2. Explore the pivot geometry and results from 80 Gazebo simulation trials.">
+<meta name="twitter:image" content="https://chrystaluo.github.io/social/pouring.jpg">
+<meta name="twitter:image:alt" content="Vision-guided pouring with the UR7e">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://chrystaluo.github.io/#person","name":"Chrysta Luo","jobTitle":"Creative Technologist","knowsAbout":["Human-Centered AI","Robotics Simulation","Human–Robot Interaction","XR","Interaction Design","Accessible AI","Software Engineering","Human–Computer Interaction","Product Design"],"url":"https://chrystaluo.github.io/","sameAs":["https://github.com/cluo0005","https://linkedin.com/in/c-luoai","https://devpost.com/cluo0005"]},{"@type":"CreativeWork","@id":"https://chrystaluo.github.io/projects/vision-guided-pouring/#work","name":"Vision-guided pouring","description":"Chrysta Luo built a simulated UR7e workcell and planned pouring motions with ROS 2 and MoveIt 2. Explore the pivot geometry and results from 80 Gazebo simulation trials.","url":"https://chrystaluo.github.io/projects/vision-guided-pouring/","image":"https://chrystaluo.github.io/social/pouring.jpg","contributor":{"@id":"https://chrystaluo.github.io/#person"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Chrysta Luo","item":"https://chrystaluo.github.io/"},{"@type":"ListItem","position":2,"name":"Vision-guided pouring","item":"https://chrystaluo.github.io/projects/vision-guided-pouring/"}]}]}</script>
+<link rel="icon" href="../../mark.svg">
+<meta name="theme-color" content="#101113"><script>(function initPalette(){
+  const root=document.documentElement, key='chrysta.portfolio.theme';
+  const bar=document.querySelector('meta[name="theme-color"]');
+  const system=window.matchMedia?.('(prefers-color-scheme: light)');
+  let choice,button;
+  try { choice=localStorage.getItem(key); } catch {}
+  if(!['light','dark'].includes(choice)) choice=null;
+  function paint(){
+    const mode=choice || (system?.matches?'light':'dark');
+    root.dataset.theme=mode;
+    root.style.colorScheme=mode;
+    if(bar)bar.content=mode==='light'?'#ffffff':'#101113';
+    if(button){
+      button.setAttribute('aria-pressed',String(mode==='dark'));
+      button.title='Switch to '+(mode==='light'?'dark':'light')+' mode';
+    }
+  }
+  paint();
+  system?.addEventListener?.('change',paint);
+  document.addEventListener('DOMContentLoaded',()=>{
+    button=document.getElementById('theme');
+    if(!button)return;
+    paint();
+    button.addEventListener('click',()=>{
+      choice=root.dataset.theme==='light'?'dark':'light';
+      paint();
+      try {localStorage.setItem(key,choice)} catch {}
+    });
+  });
+})();</script><link rel="preload" href="../../fonts/DM-Sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../case.css">
+</head><body><header><a href="../../index.html">C<i>/</i>L &nbsp; Chrysta Luo</a><a href="../../index.html#work">All projects</a><a href="../../index.html#contact">Contact ↗</a></header>
+<main><div class="lead"><div><small>Robotics / 2026</small><h1>Vision-guided pouring</h1><p>How can a robot tip a bottle without moving its opening away from the cup?</p></div>
+<img src="../../social/pouring.jpg" alt="Vision-guided pouring with the UR7e" width="1200" height="630"></div>
+<section><h2>Project details</h2><div><dl class="facts"><dt>My Role</dt><dd>Robot motion, simulation &amp; validation</dd><dt>Team</dt><dd>Chrysta Luo &amp; Siran Liu</dd><dt>Project Type</dt><dd>Engineering Simulation</dd><dt>Period</dt><dd>2026</dd><dt>Tools &amp; Methods</dt><dd>C++17, ROS 2, MoveIt 2, Gazebo Classic</dd></dl></div></section>
+<section><h2>My work</h2><div>I built the simulated UR7e workcell, integrated its camera and gripper, and developed the motion planner. I ran all 80 simulation trials. Siran Liu developed the perception pipeline, liquid model and feedback controller.</div></section>
+<section><h2>On this site</h2><div>I animated a regular-cup pour in 3D using data from a Gazebo simulation. The browser interpolates simplified tilt and fill keyframes and uses inverse kinematics to illustrate a fixed pivot. The figures below describe the logged simulation. This 16.08-second excerpt shows the pour and stop. It reached 149.944 mL against a 150 mL target. The largest horizontal offset from the simulated cup centre during flow was 3.34 mm. The side view in Stories compares two ideal pivot points.</div></section>
+<section><h2>A pivot at the spout</h2><div>If the gripper only turns in place, the bottle opening swings sideways. My planner rotates the bottle around a point above the detected rim. It checks the arm’s motion in one-degree steps and can switch axes if a path would collide or force a joint to jump.</div></section>
+<section><h2>Simulation results</h2><div>All 60 main trials and 20 supplementary trials passed at a 150 mL target. The supplementary batch paired a mug with the viscous liquid model.</div></section>
+<section><h2>Limits</h2><div>The robot had to return and release the bottle, finish within 5 mL of the target and spill at most 1 mL. The liquid was modelled, and trials reused some layouts. These results apply to the simulation.</div></section>
+<section><h2>Related links</h2><div><a href="../../index.html#story-pouring">Explore the interactive story →</a><a href="../../index.html#case-pouring">Compare trial errors and watch the recordings →</a></div></section>
+<section><h2>Related work</h2><div><a href="../../projects/swarm-robotics-hri/index.html">Swarm Robots at Play →</a><a href="../../projects/ai-copilot-blind/index.html">AI Copilot Blind →</a><a href="../../projects/reinforcement-learning-robot-soccer/index.html">RL Robot Soccer Challenge →</a><a href="../../index.html#research">Research questions →</a></div></section>
+</main><footer>© Chrysta Luo · Project materials belong to their respective creators. <a href="../../index.html#contact">Contact and credits ↗</a></footer></body></html>

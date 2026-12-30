@@ -6,6 +6,7 @@
   const posters = all('.poster', grid);
   const filmFilter = $('filmFilter');
   const byId = Object.fromEntries(posters.map(node => [node.dataset.film, node]));
+  window.hasFilm=id=>Object.hasOwn(byId,id);
   const clips = card => all('.sources .entry', card);
   const player = $('cinema');
   const screen = $('playback');
@@ -81,6 +82,7 @@
       screen.append(poster,launch);
     }
   }
+  document.addEventListener('portfolio:film',e=>open(byId[e.detail.id],0,e.detail.trigger));
   function open(card, index, button){
     if(!card)return;
     trigger=button;
@@ -104,13 +106,13 @@
     const destination=$('story-'+key);
     const action=$('openDetail');
     const details=document.querySelector('[data-story="'+key+'"]') || document.querySelector('.row[data-id="'+key+'"]');
-    $('jumpStory').hidden=!destination;
+    $('jumpStory').hidden=!destination||$('case').open;
     $('jumpStory').href='#story-'+key;
     $('jumpStory').onclick=()=>{
       jumping=true;
       player.close();
     };
-    action.hidden=!details;
+    action.hidden=!details||$('case').open;
     action.onclick=()=>{
       jumping=true;
       player.close();
@@ -147,7 +149,7 @@
     boom: 'Follow the treasure map through a multiplayer world I helped build at InfiNutshell Studio.',
     portal: 'I co-directed and acted in this short film about a virtual companion. I also edited and narrated it.',
     blooming: 'I designed the beatmaps and tested how players move their hands to the music in VR.',
-    meadowdream: 'We designed a journal that lets you record a dream by voice before it fades.',
+    meadowdream: 'I designed the journaling experience and helped integrate Novita AI into our SwiftUI app.',
     pouring: 'I programmed a simulated UR7e to tilt the bottle while keeping its mouth over the cup.',
     sudoku: 'We turned Sudoku into a race for the last move, with a bonus for placing the final mushroom.',
     coralcoro: 'I designed the game systems and built the Quest 3 interface for hand tracking and controllers.',
@@ -176,7 +178,7 @@
     $('filmPosition').textContent=num(position+1)+' / '+num(selection.length);
     const n=clips(card).length;
     $('watchLabel').textContent=leadIn[key]||(n>1 && grid.dataset.mode!=='robot'?'Watch '+n+' videos':'Watch video');
-    feature.setAttribute('aria-label','Watch '+title);
+    feature.setAttribute('aria-labelledby','watchLabel featureTitle');
     feature.onclick=()=>open(card,clip,feature);
     selection.forEach((item,i)=>item.row.querySelector('.previewFilm').setAttribute('aria-pressed',String(i===position)));
   }
@@ -185,7 +187,7 @@
     const show=row.querySelector('.previewFilm'), play=row.querySelector('.pick');
     show.querySelector('strong').textContent=title;
     show.querySelector('small').textContent=subtitle;
-    show.setAttribute('aria-label','Preview '+title+', '+subtitle);
+    show.removeAttribute('aria-label');
     play.setAttribute('aria-label','Watch '+title);
     show.onclick=()=>{
       preview(index);
