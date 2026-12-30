@@ -675,3 +675,15 @@ footer{gap:12px;flex-wrap:wrap}
  :focus-visible{outline-color:Highlight!important}
 }
 .expertiseGrid .term{white-space:nowrap}
+
+.selection .impact{display:block;margin:0 0 .55rem;font:500 .88rem/1.4 var(--mono);color:var(--accent);text-wrap:balance}
+.storyMore,.orbitLock{min-height:44px;padding:10px 18px;border:1px solid currentColor;border-radius:30px;font-size:15px;cursor:pointer}
+.storyMore{display:block;margin:24px auto 48px;color:var(--accent)}
+.storyMore:focus-visible,.orbitLock:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+#stories .chapter[hidden]{display:none}
+.orbitLock{position:absolute;z-index:4;bottom:12px;left:var(--gutter);color:var(--ink);background:var(--paper);touch-action:pan-y}
+#armViewport.orbitLocked #arm{pointer-events:none}
+#armViewport.orbitLocked{touch-action:pan-y pinch-zoom}
+#armViewport.orbitActive #arm{touch-action:none}
+#armViewport:is(.orbitLocked,.orbitActive) .labOrbit{display:none}
+@media(prefers-reduced-motion:reduce){.storyMore,.orbitLock{transition:none;animation:none}}

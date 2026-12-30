@@ -336,17 +336,31 @@
   const selector=$('#chapterSelect');
   $('.chapterBar').hidden=false;
   chapters.forEach(el=>selector.add(new Option(el.dataset.chapter,el.id)));
-  function choose(id){
-    if(!chapters.some(n=>n.id===id))return;
-    selector.value=id;
-    chapters.forEach(el=>{el.hidden=el.id!==id});
+  const extras=chapters.slice(5);
+  const more=el('button','storyMore');
+  more.type='button';
+  more.setAttribute('aria-controls',extras.map(c=>c.id).join(' '));
+  extras[0]?.before(more);
+  function expandStories(open){
+    extras.forEach(c=>c.hidden=!open);
+    more.setAttribute('aria-expanded',String(open));
+    more.textContent=open?'Show fewer stories':'View more stories ('+extras.length+')';
+    if(!open && selector.selectedIndex>=5)selector.selectedIndex=0;
     window.dispatchEvent(new Event('resize'));
   }
-  choose(chapters[0].id);
+  more.onclick=()=>expandStories(more.getAttribute('aria-expanded')!=='true');
+  expandStories(false);
+  function choose(id){
+    const chapter=chapters.find(c=>c.id===id);
+    if(!chapter)return;
+    if(chapter.hidden)expandStories(true);
+    selector.value=id;
+    return chapter;
+  }
   const toChapter=id=>{
-    choose(id);
+    const chapter=choose(id);
     if(window===window.top)window.history.pushState(null,'','#'+id);
-    $('#stories').scrollIntoView({behavior:'instant'});
+    focusSection(chapter);
   };
   selector.onchange=()=>toChapter(selector.value);
   const nextChapter=d=>toChapter(chapters[(selector.selectedIndex+d+chapters.length)%chapters.length].id);
@@ -383,7 +397,7 @@
         dismiss(false);
         choose(chapter.id);
         if(window===window.top)window.history.replaceState(null,'',a.hash);
-        focusSection($('#stories'));
+        focusSection(chapter);
       };
       links.append(a);
     }
@@ -438,8 +452,7 @@
       if(!$('#armStudio').hidden)joints(true);
       $('.hero').scrollIntoView({behavior:'instant'});
     }else if(key.startsWith('story-')){
-      choose(key);
-      $('#stories').scrollIntoView({behavior:'instant'});
+      choose(key)?.scrollIntoView({behavior:'instant'});
     }else if(key.startsWith('role-')){
       selectRoles(menu.firstElementChild);
       const row=document.getElementById(key);
@@ -451,4 +464,30 @@
   window.addEventListener('hashchange',route);
   // All deferred scripts (including the film library) are ready at this point.
   document.addEventListener('DOMContentLoaded',route,{once:true});
+})();
+
+// Leave vertical swipes to the browser until the visitor opts into orbit.
+(()=>{
+  const viewport=document.getElementById('armViewport');
+  const compact=matchMedia('(max-width:768px), (any-pointer:coarse)');
+  const toggle=document.createElement('button');
+  toggle.type='button';
+  toggle.className='orbitLock';
+  toggle.setAttribute('aria-controls','arm');
+  viewport.append(toggle);
+  function orbit(active){
+    toggle.hidden=!compact.matches;
+    viewport.classList.toggle('orbitLocked',compact.matches&&!active);
+    viewport.classList.toggle('orbitActive',active);
+    toggle.textContent=active?'Exit orbit':'Tap to interact';
+  }
+  toggle.onclick=()=>orbit(!viewport.classList.contains('orbitActive'));
+  compact.addEventListener('change',()=>orbit(false));
+  document.addEventListener('pointerdown',e=>{
+    if(!viewport.contains(e.target)&&viewport.classList.contains('orbitActive'))orbit(false);
+  },true);
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&viewport.classList.contains('orbitActive'))orbit(false);
+  });
+  orbit(false);
 })();
